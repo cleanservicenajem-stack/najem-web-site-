@@ -1,19 +1,16 @@
 import type { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
-import { BrandStatement } from '@/components/home/BrandStatement';
 import { ServicesEditorial } from '@/components/home/ServicesEditorial';
-import { WhyNajem } from '@/components/home/WhyNajem';
-import { AppSpotlight } from '@/components/home/AppSpotlight';
-import { TrustSection } from '@/components/home/TrustSection';
-import { Testimonials } from '@/components/home/Testimonials';
 import { FaqSection } from '@/components/home/FaqSection';
 import { FinalCta } from '@/components/home/FinalCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { homeFaqItems } from '@/config/faq';
+import { mentionOuverture, reservationsOuvertes } from '@/config/ouverture';
 import { createMetadata } from '@/lib/seo';
 import { webPageSchema } from '@/lib/schema';
-import { getSeo, getTexte } from '@/lib/content';
+import { getSeo, getTexte, whatsappHref } from '@/lib/content';
 import { versionsAccueil } from '@/config/i18n';
+import { premierePhrase } from '@/lib/utils';
 
 export async function generateMetadata(): Promise<Metadata> {
   return createMetadata({
@@ -24,27 +21,36 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+/**
+ * Accueil simplifié (30/11/2026, demande de Houssam : « plus premium, plus
+ * minimaliste, moins d’écriture ») : le slogan, une phrase, deux boutons
+ * (application et WhatsApp), puis les prestations, les questions fréquentes et
+ * l’appel final. Les sections Présentation, Pourquoi Najem, Application,
+ * Confiance et Témoignages ne sont plus affichées (composants gardés).
+ */
 export default async function HomePage() {
-  const [badge, titre, accroche] = await Promise.all([
+  const [badge, titre, accroche, whatsapp] = await Promise.all([
     getTexte('accueil.badge'),
     getTexte('accueil.titre'),
     getTexte('accueil.accroche'),
+    whatsappHref(),
   ]);
 
   return (
     <>
-      <Hero badge={badge} titre={titre} accroche={accroche} />
-      <BrandStatement />
+      <Hero
+        badge={badge}
+        titre={titre}
+        accroche={premierePhrase(accroche)}
+        mention={reservationsOuvertes ? null : mentionOuverture.fr}
+        whatsapp={whatsapp}
+      />
       <ServicesEditorial />
-      <WhyNajem />
-      <AppSpotlight />
-      <TrustSection />
-      <Testimonials />
       <FaqSection
         items={homeFaqItems}
         lead="Si vous ne trouvez pas votre réponse ici, la FAQ complète et le formulaire de contact prennent le relais."
         link={{ label: 'Consulter la FAQ complète', href: '/faq' }}
-        tone="paper"
+        tone="white"
       />
       <FinalCta />
 

@@ -181,6 +181,7 @@ const arabe: TextesAccueil = {
       decouvrir: 'اكتشف خدماتنا',
       disponibilite: 'التطبيق متوفر على الآيفون والأندرويد.',
       ecran: 'الشاشة الرئيسية لتطبيق Najem Clean Service',
+      whatsapp: 'واتساب',
     },
   },
   presentation: {
