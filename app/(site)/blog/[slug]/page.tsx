@@ -180,6 +180,30 @@ export default async function BlogPostPage({ params }: PageProps) {
                   </section>
                 ) : null}
 
+                {post.pagesLiees && post.pagesLiees.length > 0 ? (
+                  <section className="mt-16" aria-labelledby="pages-liees">
+                    <h2 id="pages-liees" className="font-display text-[1.25rem] font-semibold text-navy-900">
+                      Pour aller plus loin
+                    </h2>
+                    <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+                      {post.pagesLiees.map((page) => (
+                        <li key={page.href}>
+                          <Link
+                            href={page.href}
+                            className="group inline-flex items-center gap-2 font-medium text-brand-700"
+                          >
+                            {page.label}
+                            <ArrowRight
+                              className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ) : null}
+
                 {related.length > 0 ? (
                   <section className="mt-16 border-t border-[var(--border)] pt-10" aria-labelledby="articles-lies">
                     <h2 id="articles-lies" className="font-display text-[1.25rem] font-semibold text-navy-900">

@@ -225,9 +225,9 @@ const pagesReferencees: { chemin: string; label: string; titre: string; descript
   {
     chemin: 'tarifs',
     label: 'Tarifs',
-    titre: 'Tarifs ménage à domicile Casablanca',
+    titre: 'Tarif femme de ménage Casablanca dès 200 DH',
     description:
-      'Ménage à domicile à Casablanca à partir de 200 DH : express, complet ou prestige, et abonnement mensuel dès 810 DH. Tous nos prix.',
+      'Tarif d’une femme de ménage à Casablanca : ménage dès 200 DH (express, complet, prestige), abonnement dès 810 DH par mois et options : les prix de l’app.',
   },
   {
     chemin: 'application',

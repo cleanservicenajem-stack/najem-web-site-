@@ -32,5 +32,7 @@ export type BlogPost = {
   status: 'brouillon' | 'publie';
   blocks: ContentBlock[];
   faq?: { question: string; answer: string }[];
+  /** Pages du site liées à l'article (liens internes affichés après la FAQ). */
+  pagesLiees?: { href: string; label: string }[];
   related: string[];
 };

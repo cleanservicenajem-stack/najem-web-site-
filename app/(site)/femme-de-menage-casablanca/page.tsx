@@ -120,6 +120,30 @@ const questions = (grille: CategorieAffichee[]): FaqItem[] => {
         'Le ménage express est un entretien rapide pour garder un intérieur propre. Le ménage complet et le ménage prestige vont plus en profondeur et durent plus longtemps : la durée de chaque formule est indiquée avec son prix.',
       ],
     },
+    {
+      id: 'femme-menage-produits',
+      category: 'pratique',
+      question: 'La femme de ménage apporte-t-elle les produits et le matériel ?',
+      answer: [
+        'Oui. Les produits et le matériel de ménage sont inclus dans toutes les prestations : vous n’avez rien à acheter ni à préparer.',
+      ],
+    },
+    {
+      id: 'femme-menage-annulation',
+      category: 'pratique',
+      question: 'Puis-je déplacer ou annuler le passage de ma femme de ménage ?',
+      answer: [
+        'Oui, gratuitement jusqu’à 24 h avant l’intervention, depuis l’application. Passé ce délai, la prestation est due.',
+      ],
+    },
+    {
+      id: 'femme-menage-horaires',
+      category: 'pratique',
+      question: 'À quelles heures intervient la femme de ménage ?',
+      answer: [
+        'Les interventions ont lieu entre 8 h et 18 h. Une réservation se fait au moins 3 h à l’avance, et elle est confirmée après validation par l’équipe Najem.',
+      ],
+    },
   );
 
   return items;
@@ -152,6 +176,15 @@ const serviceFemmeDeMenage = (grille: CategorieAffichee[]): JsonLd => {
       : {}),
   };
 };
+
+/** Ce que comprend chaque prestation (textes de l'application et CGV). */
+const compris = [
+  'Un prestataire Najem sélectionné et vérifié, formé aux standards Najem.',
+  'Les produits et le matériel de ménage, inclus dans le prix.',
+  'Un prix fixe, affiché avant la réservation, options comprises.',
+  'Une facture pour chaque prestation, disponible dans l’application.',
+  'Un déplacement ou une annulation gratuits jusqu’à 24 h avant l’intervention.',
+];
 
 const etapes = [
   'Téléchargez l’application Najem Clean Service sur iPhone ou Android.',
@@ -221,8 +254,38 @@ export default async function FemmeDeMenageCasablancaPage() {
                     l’arrivée. Vous réglez dans l’application et vous suivez votre demande depuis
                     votre compte.
                   </p>
+                  <p>
+                    Studio, appartement ou villa : les femmes de ménage Najem interviennent pour
+                    un ménage express d’entretien, un ménage complet plus approfondi ou, dans les
+                    grands logements, un ménage prestige. Le{' '}
+                    <Link href="/tarifs" className="font-medium text-brand-700 underline underline-offset-4">
+                      tarif de chaque formule
+                    </Link>{' '}
+                    est publié, et le{' '}
+                    <Link
+                      href="/blog/prix-femme-de-menage-casablanca"
+                      className="font-medium text-brand-700 underline underline-offset-4"
+                    >
+                      prix d’une femme de ménage à Casablanca
+                    </Link>{' '}
+                    est détaillé, logement par logement, dans notre guide.
+                  </p>
                 </div>
               </Reveal>
+
+              <div className="mt-14">
+                <h2 className="font-display text-[1.4rem] font-semibold text-navy-900">
+                  Compris dans chaque ménage
+                </h2>
+                <ul className="mt-6 space-y-3">
+                  {compris.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-[0.975rem] text-ink">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-teal-brand" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               {regulier ? (
                 <div className="mt-14">
@@ -426,6 +489,10 @@ export default async function FemmeDeMenageCasablancaPage() {
             </Reveal>
             <Accordion className="mt-6" items={faq} />
             <div className="mt-8 flex flex-wrap gap-6">
+              <ArrowLink href="/blog/prix-femme-de-menage-casablanca">
+                Prix d’une femme de ménage à Casablanca
+              </ArrowLink>
+              <ArrowLink href="/services/grand-nettoyage">Grand ménage</ArrowLink>
               <ArrowLink href="/nettoyage-canape-tapis-casablanca">
                 Nettoyage canapé et tapis
               </ArrowLink>

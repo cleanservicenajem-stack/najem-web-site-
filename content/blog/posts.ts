@@ -145,6 +145,10 @@ export const blogPosts: BlogPost[] = [
           'Avec l’abonnement mensuel, qui regroupe 4 ménages par mois : 810 DH pour un studio, 990 DH pour un appartement jusqu’à 3 chambres, 1 190 DH pour un grand appartement ou une villa, 1 590 DH pour plus de 5 chambres.',
       },
     ],
+    pagesLiees: [
+      { href: '/tarifs', label: 'Tous les tarifs du ménage à domicile' },
+      { href: '/femme-de-menage-casablanca', label: 'Femme de ménage à Casablanca' },
+    ],
     related: ['grand-menage-casablanca'],
   },
   {

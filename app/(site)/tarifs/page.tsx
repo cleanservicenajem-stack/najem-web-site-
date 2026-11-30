@@ -224,7 +224,7 @@ export default async function TarifsPage() {
     <>
       <PageHero
         eyebrow="Tarifs"
-        title="Tarifs du ménage à domicile à Casablanca"
+        title="Tarif femme de ménage et ménage à domicile à Casablanca"
         lead={introduction}
         crumbs={crumbs}
       >
@@ -350,6 +350,12 @@ export default async function TarifsPage() {
               </h2>
             </Reveal>
             <Accordion className="mt-6" items={faq} />
+            <div className="mt-8 flex flex-wrap gap-6">
+              <ArrowLink href="/femme-de-menage-casablanca">Femme de ménage à Casablanca</ArrowLink>
+              <ArrowLink href="/blog/prix-femme-de-menage-casablanca">
+                Prix d’une femme de ménage, logement par logement
+              </ArrowLink>
+            </div>
           </div>
         </Container>
       </section>
