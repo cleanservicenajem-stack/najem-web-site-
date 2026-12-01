@@ -44,7 +44,7 @@ const anglais: TextesAccueil = {
   seo: {
     titre: 'Home Cleaning Services in Casablanca | Najem Clean Service',
     description: (prix) =>
-      `Cleaning service and maid in Casablanca${prix ? ` from ${prix}` : ''}: one-off cleaning, monthly plan or deep cleaning. Booking opening date to be announced soon.`,
+      `Cleaning service and maid in Casablanca${prix ? ` from ${prix}` : ''}: one-off cleaning, monthly plan or deep cleaning.`,
   },
   hero: {
     badge: 'Your clean home, made simple.',

@@ -213,7 +213,7 @@ const pagesReferencees: { chemin: string; label: string; titre: string; descript
     label: 'Accueil',
     titre: 'Najem Clean Service | Nettoyage à domicile à Casablanca',
     description:
-      'Femme de ménage vérifiée à Casablanca à partir de 200 DH : ménage ponctuel, abonnement, grand ménage. Ouverture des réservations bientôt annoncée.',
+      'Femme de ménage vérifiée à Casablanca à partir de 200 DH : ménage ponctuel, abonnement, grand ménage.',
   },
   {
     chemin: 'services',
@@ -234,7 +234,7 @@ const pagesReferencees: { chemin: string; label: string; titre: string; descript
     label: 'Application',
     titre: 'Application mobile iOS et Android',
     description:
-      'L’application Najem Clean Service est disponible sur iPhone et Android pour le nettoyage à domicile à Casablanca. Ouverture des réservations bientôt annoncée.',
+      'L’application Najem Clean Service est disponible sur iPhone et Android pour le nettoyage à domicile à Casablanca.',
   },
   {
     chemin: 'a-propos',

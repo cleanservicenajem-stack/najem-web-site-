@@ -75,7 +75,7 @@ const anglais: TextesFemmeDeMenage = {
     titre: (prixMin) =>
       `Maid and house cleaner in Casablanca${prixMin ? ` from ${prixMin}` : ''} | Najem`,
     description: (prixMin) =>
-      `Maid or house cleaner in Casablanca: express cleaning${prixMin ? ` from ${prixMin}` : ''}, full or deep cleaning, or a monthly plan. Booking opening date to be announced soon.`,
+      `Maid or house cleaner in Casablanca: express cleaning${prixMin ? ` from ${prixMin}` : ''}, full or deep cleaning, or a monthly plan.`,
   },
   fil: { accueil: 'Home', page: 'Maid in Casablanca', libelle: 'Breadcrumb' },
   hero: {
@@ -186,7 +186,7 @@ const arabe: TextesFemmeDeMenage = {
     titre: (prixMin) =>
       `عاملة نظافة بالدار البيضاء${prixMin ? ` ابتداءً من ${prixMin}` : ''} | Najem`,
     description: (prixMin) =>
-      `عاملة نظافة بالدار البيضاء: تنظيف سريع${prixMin ? ` ابتداءً من ${prixMin}` : ''}، أو تنظيف شامل أو عميق، أو اشتراك شهري. سيتم الإعلان قريبا عن موعد فتح الحجز.`,
+      `عاملة نظافة بالدار البيضاء: تنظيف سريع${prixMin ? ` ابتداءً من ${prixMin}` : ''}، أو تنظيف شامل أو عميق، أو اشتراك شهري.`,
   },
   fil: { accueil: 'الرئيسية', page: 'عاملة نظافة بالدار البيضاء', libelle: 'مسار التنقل' },
   hero: {

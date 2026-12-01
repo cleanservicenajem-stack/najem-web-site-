@@ -6,7 +6,8 @@
  * `reservationsOuvertes` à `true` et annuler la modification des textes qui
  * accompagne ce fichier (même commit).
  */
-export const reservationsOuvertes: boolean = false;
+// Ouverture décidée par Houssam pour le 2 décembre 2026 (« On ouvre », 01/12).
+export const reservationsOuvertes: boolean = true;
 
 export const mentionOuverture = {
   fr: 'Ouverture des réservations bientôt annoncée.',

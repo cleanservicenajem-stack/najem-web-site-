@@ -47,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return createMetadata({
     title: `Femme de ménage à Casablanca${depart} | Najem`,
     titreComplet: true,
-    description: `Agence de femme de ménage à Casablanca : ménage express${depart}, complet, prestige ou abonnement, dans l’application Najem. Ouverture des réservations bientôt annoncée.`,
+    description: `Agence de femme de ménage à Casablanca : ménage express${depart}, complet, prestige ou abonnement, dans l’application Najem.`,
     path: CHEMIN,
   });
 }

@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description:
-    "Service de nettoyage professionnel avec Najem Clean Service, depuis l’application sur iPhone ou Android. Ouverture des réservations bientôt annoncée.",
+    "Service de nettoyage professionnel avec Najem Clean Service, depuis l’application sur iPhone ou Android.",
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,

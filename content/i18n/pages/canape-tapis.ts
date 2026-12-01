@@ -56,7 +56,7 @@ const anglais: TextesCanapeTapis = {
   meta: {
     titre: (seul) => `Sofa and carpet cleaning in Casablanca from ${seul} | Najem`,
     description: (seul, option) =>
-      `Sofa, carpet or mattress shampooing in Casablanca: ${seul} per item${option ? `, or ${option} as a home cleaning option` : ''}. Booking opening date to be announced soon.`,
+      `Sofa, carpet or mattress shampooing in Casablanca: ${seul} per item${option ? `, or ${option} as a home cleaning option` : ''}.`,
   },
   fil: { accueil: 'Home', page: 'Sofa and carpet cleaning', libelle: 'Breadcrumb' },
   hero: {
@@ -141,7 +141,7 @@ const arabe: TextesCanapeTapis = {
   meta: {
     titre: (seul) => `تنظيف الأرائك والزرابي بالدار البيضاء من ${seul} | Najem`,
     description: (seul, option) =>
-      `غسل أريكة أو زربية أو مرتبة بالآلة في الدار البيضاء: ${seul} للقطعة${option ? `، أو ${option} كخيار مع تنظيف المنزل` : ''}. سيتم الإعلان قريبا عن موعد فتح الحجز.`,
+      `غسل أريكة أو زربية أو مرتبة بالآلة في الدار البيضاء: ${seul} للقطعة${option ? `، أو ${option} كخيار مع تنظيف المنزل` : ''}.`,
   },
   fil: { accueil: 'الرئيسية', page: 'تنظيف الأرائك والزرابي', libelle: 'مسار التنقل' },
   hero: {
