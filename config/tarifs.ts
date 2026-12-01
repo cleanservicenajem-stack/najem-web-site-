@@ -51,9 +51,11 @@ export type CategorieTarif = {
  * Prestation « Nettoyage shampouineuse pro » (canapé, tapis ou matelas),
  * réservable seule dans l'application : prix d'un élément, prix de chaque
  * élément supplémentaire, durée par élément. Grille de l'application du
- * 20 novembre 2026. Non modifiable depuis l'administration.
+ * 20 novembre 2026 ; prix d'un élément passé de 250 à 240 DH dans
+ * l'application le 1er décembre 2026 (décision de Houssam). Non modifiable
+ * depuis l'administration.
  */
-export const shampouineuseSeule = { prix: 250, supplement: 190, duree: '1 h' } as const;
+export const shampouineuseSeule = { prix: 240, supplement: 190, duree: '1 h' } as const;
 
 /** Recharges du porte-monnaie de l’application (montant payé, crédit reçu), en DH. */
 export const recharges = [
