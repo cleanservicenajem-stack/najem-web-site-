@@ -1,16 +1,12 @@
 import type { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
-import { BrandStatement } from '@/components/home/BrandStatement';
 import { ServicesEditorial } from '@/components/home/ServicesEditorial';
-import { WhyNajem } from '@/components/home/WhyNajem';
-import { AppSpotlight } from '@/components/home/AppSpotlight';
-import { TrustSection } from '@/components/home/TrustSection';
-import { Testimonials } from '@/components/home/Testimonials';
 import { FaqSection } from '@/components/home/FaqSection';
 import { FinalCta } from '@/components/home/FinalCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { homeFaqIds } from '@/config/faq';
 import { cheminEn, type LangueTraduite } from '@/config/i18n';
+import { mentionOuverture, reservationsOuvertes } from '@/config/ouverture';
 import { enabledServices } from '@/config/services';
 import { communs } from '@/content/i18n/commun';
 import { faqTraduite } from '@/content/i18n/faq';
@@ -20,6 +16,8 @@ import { lireLangue, traduireGrille } from '@/lib/i18n';
 import { webPageSchema } from '@/lib/schema';
 import { createMetadata } from '@/lib/seo';
 import { getGrilleTarifaire } from '@/lib/tarifs';
+import { whatsappHref } from '@/lib/content';
+import { premierePhrase } from '@/lib/utils';
 
 /**
  * Accueil traduit (/ar, /en) : les sections de l'accueil français
@@ -53,37 +51,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AccueilTraduit({ params }: Props) {
   const langue = await lireLangue(params);
   const t = textesAccueil[langue];
-  const { boutiques } = communs[langue];
-  const prix = await prixDeDepart(langue);
+  const [prix, whatsapp] = await Promise.all([prixDeDepart(langue), whatsappHref()]);
 
+  // Même structure que l’accueil français simplifié du 30/11/2026.
   return (
     <>
       <Hero
         badge={t.hero.badge}
         titre={t.hero.titre}
-        accroche={t.hero.accroche(prix)}
+        accroche={premierePhrase(t.hero.accroche(prix))}
+        mention={reservationsOuvertes ? null : mentionOuverture[langue]}
+        whatsapp={whatsapp}
         textes={t.hero.textes}
-        lienApplication={cheminEn(langue, '/application')}
-        boutiques={boutiques}
+        boutiques={communs[langue].boutiques}
       />
-      <BrandStatement textes={t.presentation} />
       {/* Mêmes prestations traduites que la page /services. */}
       <ServicesEditorial
         langue={langue}
         textes={t.services}
         prestations={servicesTraduits(langue, enabledServices)}
       />
-      <WhyNajem textes={t.pourquoi} />
-      <AppSpotlight textes={t.application} boutiques={boutiques} />
-      <TrustSection textes={t.confiance} />
-      <Testimonials langue={langue} textes={t.temoignages} />
       <FaqSection
         items={faqTraduite(langue, homeFaqIds)}
         eyebrow={t.faq.surtitre}
         title={t.faq.titre}
         lead={t.faq.introduction}
         link={{ label: t.faq.lien, href: cheminEn(langue, '/faq') }}
-        tone="paper"
+        tone="white"
       />
       <FinalCta langue={langue} />
 

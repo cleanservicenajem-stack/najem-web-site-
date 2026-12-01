@@ -16,3 +16,12 @@ export const slugify = (value: string): string =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
+
+/**
+ * Première phrase d'un texte (jusqu'au premier point, point d'exclamation ou
+ * d'interrogation suivi d'un espace). Le texte entier s'il n'en a qu'une.
+ */
+export const premierePhrase = (texte: string): string => {
+  const fin = texte.search(/[.!?؟](\s|$)/);
+  return fin === -1 ? texte.trim() : texte.slice(0, fin + 1).trim();
+};
