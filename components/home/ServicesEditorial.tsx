@@ -26,13 +26,25 @@ type ServicesEditorialProps = {
    * l’administration les présente.
    */
   prestations?: Service[];
+  /**
+   * Liens visibles vers les pages qui répondent aux recherches les plus
+   * fréquentes (accueil français). L'accueil est la page la mieux placée sur
+   * Google : un lien dans le corps de page lui fait transmettre son poids,
+   * ce que le seul pied de page fait moins bien.
+   */
+  liensComplementaires?: { href: string; label: string }[];
 };
 
 /**
  * Liste éditoriale des prestations : des lignes larges plutôt qu'une grille de
  * cartes identiques. Le survol révèle le détail sans déplacer la mise en page.
  */
-export async function ServicesEditorial({ langue = 'fr', textes, prestations }: ServicesEditorialProps) {
+export async function ServicesEditorial({
+  langue = 'fr',
+  textes,
+  prestations,
+  liensComplementaires,
+}: ServicesEditorialProps) {
   const services = prestations ?? (await getServicesAffiches(enabledServices));
 
   return (
@@ -49,10 +61,15 @@ export async function ServicesEditorial({ langue = 'fr', textes, prestations }: 
                 'Toutes les prestations se réservent de la même manière depuis l’application. La différence tient à l’étendue de l’intervention et au moment où vous en avez besoin.'
               }
             />
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col items-start gap-3">
               <ArrowLink href={cheminEn(langue, '/services')}>
                 {textes?.lien ?? 'Voir le détail des prestations'}
               </ArrowLink>
+              {liensComplementaires?.map((lien) => (
+                <ArrowLink key={lien.href} href={lien.href}>
+                  {lien.label}
+                </ArrowLink>
+              ))}
             </div>
           </div>
 

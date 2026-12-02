@@ -45,7 +45,12 @@ export default async function HomePage() {
         mention={reservationsOuvertes ? null : mentionOuverture.fr}
         whatsapp={whatsapp}
       />
-      <ServicesEditorial />
+      <ServicesEditorial
+        liensComplementaires={[
+          { href: '/femme-de-menage-casablanca', label: 'Femme de ménage à Casablanca' },
+          { href: '/tarifs', label: 'Tarifs du ménage à domicile' },
+        ]}
+      />
       <FaqSection
         items={homeFaqItems}
         lead="Si vous ne trouvez pas votre réponse ici, la FAQ complète et le formulaire de contact prennent le relais."

@@ -34,14 +34,14 @@ export const blogPosts: BlogPost[] = [
     // (config/tarifs.ts, grille unifiée du 20 novembre 2026). Le mettre à jour, avec
     // `dateModified`, à chaque changement de tarif.
     slug: 'prix-femme-de-menage-casablanca',
-    title: 'Prix d’une femme de ménage à Casablanca en 2026',
+    title: 'Combien coûte une femme de ménage à Casablanca en 2026 ?',
     description:
       'Combien coûte une femme de ménage à Casablanca en 2026 ? Prix selon la taille du logement, formules, abonnement et options : les tarifs Najem expliqués.',
     keyAnswer:
       'À Casablanca, un ménage à domicile chez Najem Clean Service coûte à partir de 200 DH : c’est le prix d’un ménage express d’une heure dans un studio ou un petit appartement. Selon la taille du logement, comptez de 300 à 600 DH pour un ménage complet (de 2 h à 4 h) et 700 DH pour un ménage prestige de 4 h 30. L’abonnement mensuel démarre à 810 DH.',
     category: 'conseils-pratiques',
     datePublished: '2026-10-30',
-    dateModified: '2026-11-22',
+    dateModified: '2026-12-02',
     author: 'Najem Clean Service',
     readingMinutes: 4,
     cover: {
