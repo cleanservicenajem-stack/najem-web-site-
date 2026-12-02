@@ -31,7 +31,7 @@ const anglais: Record<string, TexteService> = {
     benefit: 'A clean home without having to think about it',
     // Seconde ligne de l'administration.
     pitch:
-      '3 standard cleanings and 1 deep cleaning every month. Booked in 3 clicks, renewed month by month as you choose, with no fixed-term commitment.',
+      '3 express cleanings and 1 full cleaning every month. Booked in 3 clicks, renewed month by month as you choose, with no fixed-term commitment.',
     summary:
       'Regular cleaning means visits scheduled at fixed intervals to keep your home clean. You set the frequency that suits you in the app, and come home to a clean space without having to reorganise your days.',
     body: [
@@ -169,7 +169,7 @@ const arabe: Record<string, TexteService> = {
     benefit: 'منزل نظيف دون أن تشغل بالك به',
     // Seconde ligne de l'administration.
     pitch:
-      '3 عمليات تنظيف عادية وتنظيف عميق واحد كل شهر. يُحجز في 3 نقرات، ويتجدد كل شهر حسب رغبتك، دون أي التزام بمدة محددة.',
+      '3 عمليات تنظيف سريع وتنظيف شامل واحد كل شهر. يُحجز في 3 نقرات، ويتجدد كل شهر حسب رغبتك، دون أي التزام بمدة محددة.',
     summary:
       'التنظيف المنتظم زيارة مبرمجة على فترات ثابتة للعناية بمسكنك. تحدد من التطبيق الوتيرة التي تناسبك، فتجد منزلك نظيفا دون أن تعيد تنظيم أيامك.',
     body: [
