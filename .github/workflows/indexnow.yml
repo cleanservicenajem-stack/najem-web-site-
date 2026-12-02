@@ -1,0 +1,24 @@
+# Après chaque mise en ligne réussie en production (Vercel), avertit Bing et
+# les moteurs IndexNow que les pages du site ont changé.
+# Aucun secret : la clé IndexNow est publique (public/<clé>.txt).
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  envoi:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoi IndexNow
+        run: python3 scripts/indexnow.py
