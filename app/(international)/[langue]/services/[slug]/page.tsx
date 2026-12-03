@@ -140,7 +140,7 @@ export default async function ServiceTraduitPage({ params }: Props) {
     <>
       <PageHero
         eyebrow={service.benefit}
-        title={service.title}
+        title={service.h1 ?? service.title}
         lead={service.summary}
         crumbs={crumbs}
         libelleFil={t.fil.libelle}
@@ -234,6 +234,12 @@ export default async function ServiceTraduitPage({ params }: Props) {
                   <ArrowLink href={cheminEn(langue, '/femme-de-menage-casablanca')}>
                     {p.encart.femmeDeMenage}
                   </ArrowLink>
+                  <ArrowLink href={cheminEn(langue, '/application')}>{p.encart.application}</ArrowLink>
+                  {service.slug === 'grand-nettoyage' ? (
+                    <ArrowLink href={cheminEn(langue, '/nettoyage-canape-tapis-casablanca')}>
+                      {p.encart.canapeTapis}
+                    </ArrowLink>
+                  ) : null}
                 </div>
               </div>
 

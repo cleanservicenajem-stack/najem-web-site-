@@ -4,6 +4,7 @@ import { getContact, hasContactChannel, whatsappHref, getSeo } from '@/lib/conte
 import { PageHero } from '@/components/layout/PageHero';
 import { Container } from '@/components/ui/Container';
 import { StoreButtons } from '@/components/ui/StoreButtons';
+import { ArrowLink } from '@/components/ui/ArrowLink';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { Reveal } from '@/components/animations/Reveal';
 import { StructuredData } from '@/components/seo/StructuredData';
@@ -153,6 +154,10 @@ export default async function ContactPage() {
                       Délai de réponse habituel : {contact.responseTime}.
                     </p>
                   ) : null}
+                  <div className="mt-5 flex flex-col items-start gap-3 border-t border-[var(--border)] pt-4">
+                    <ArrowLink href="/services">Nos services de ménage</ArrowLink>
+                    <ArrowLink href="/a-propos">À propos de Najem Clean Service</ArrowLink>
+                  </div>
                 </div>
               </Reveal>
             </aside>

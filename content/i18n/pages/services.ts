@@ -42,7 +42,14 @@ export type TextesPagesServices = {
     /** « Comment réserver cette prestation » : étapes, avec le nom de la prestation. */
     reservation: { titre: string; etapes: (prestation: string) => string[] };
     /** Encadré « Réserver depuis l'application » et ses deux liens. */
-    encart: { titre: string; texte: string; tarifs: string; femmeDeMenage: string };
+    encart: {
+      titre: string;
+      texte: string;
+      tarifs: string;
+      femmeDeMenage: string;
+      application: string;
+      canapeTapis: string;
+    };
     /** « Autres prestations ». */
     autres: string;
   };
@@ -59,7 +66,8 @@ const anglais: TextesPagesServices = {
   fil: { accueil: 'Home', services: 'Services', libelle: 'Breadcrumb' },
   liste: {
     meta: {
-      titre: 'Home Cleaning Services in Casablanca',
+      // Distinct du titre de l'accueil anglais (doublon relevé le 02/12/2026).
+      titre: 'Cleaning Services in Casablanca',
       description:
         'Home cleaning in Casablanca: express, full and deep cleaning, monthly plans, ironing, carpets and sofas, for households and businesses.',
     },
@@ -105,6 +113,8 @@ const anglais: TextesPagesServices = {
       texte: 'Bookings, appointments and messages are all handled in one place.',
       tarifs: 'See prices',
       femmeDeMenage: 'Cleaner in Casablanca',
+      application: 'The Najem app',
+      canapeTapis: 'Sofa and carpet cleaning',
     },
     autres: 'Other services',
   },
@@ -163,6 +173,8 @@ const arabe: TextesPagesServices = {
       texte: 'الحجز والمواعيد والتواصل، كل ذلك يُدار في مكان واحد.',
       tarifs: 'اطّلع على الأسعار',
       femmeDeMenage: 'عاملة نظافة في الدار البيضاء',
+      application: 'تطبيق Najem',
+      canapeTapis: 'تنظيف الأرائك والزرابي',
     },
     autres: 'خدمات أخرى',
   },

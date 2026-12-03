@@ -35,6 +35,8 @@ export const blogPosts: BlogPost[] = [
     // `dateModified`, à chaque changement de tarif.
     slug: 'prix-femme-de-menage-casablanca',
     title: 'Combien coûte une femme de ménage à Casablanca en 2026 ?',
+    // 56 caractères : sans le suffixe « | Najem Clean Service », que Google couperait.
+    metaTitle: 'Combien coûte une femme de ménage à Casablanca en 2026 ?',
     description:
       'Combien coûte une femme de ménage à Casablanca en 2026 ? Prix selon la taille du logement, formules, abonnement et options : les tarifs Najem expliqués.',
     keyAnswer:
@@ -156,13 +158,23 @@ export const blogPosts: BlogPost[] = [
     // (config/tarifs.ts, grille du 20 novembre 2026). Le mettre à jour, avec
     // `dateModified`, à chaque changement de tarif.
     slug: 'grand-menage-casablanca',
-    title: 'Grand ménage à Casablanca : prix, méthode et préparation',
+    // Recentré le 03/12/2026 sur la préparation et la méthode : la page de
+    // service /services/grand-nettoyage reste la page de référence sur
+    // « grand ménage casablanca » (prix, contenu, réservation).
+    title: 'Préparer un grand ménage à Casablanca : la méthode pas à pas',
+    metaTitle: 'Préparer un grand ménage à Casablanca : la méthode',
     description:
-      'Grand ménage à Casablanca : quand le prévoir, quelle formule choisir à partir de 300 DH, dans quel ordre nettoyer et comment préparer votre logement.',
+      'Comment préparer un grand ménage : quand le prévoir, comment préparer le logement, dans quel ordre nettoyer et les zones que l’on oublie.',
     keyAnswer:
-      'Pour un grand ménage à Casablanca, la formule la plus adaptée chez Najem Clean Service est le ménage complet : 300 DH (2 h) pour un studio, 380 DH (2 h 30) jusqu’à 3 chambres, 450 DH (3 h) jusqu’à 5 chambres et 600 DH (4 h) au-delà. Pour les logements de plus de 5 chambres, le ménage prestige coûte 700 DH (4 h 30). Produits et matériel sont inclus.',
+      'Pour réussir un grand ménage, préparez d’abord le logement : surfaces dégagées, papiers et objets de valeur à l’abri, priorités et surfaces fragiles notées. Ensuite, débarrassez, rangez, puis nettoyez du haut vers le bas, du sec vers l’humide, en gardant les toilettes pour la fin.',
+    lienEnTete: {
+      avant: 'Pour le prix, la durée et le contenu de la prestation, voyez la page',
+      href: '/services/grand-nettoyage',
+      label: 'Grand ménage à Casablanca',
+    },
     category: 'entretien-maison',
     datePublished: '2026-11-26',
+    dateModified: '2026-12-03',
     author: 'Najem Clean Service',
     readingMinutes: 4,
     cover: {
@@ -173,7 +185,7 @@ export const blogPosts: BlogPost[] = [
     blocks: [
       {
         type: 'p',
-        text: 'Un grand ménage va plus loin que l’entretien de la semaine : il reprend le logement pièce par pièce, avec les zones que l’on repousse souvent. Voici quand le prévoir, ce qu’il coûte et comment bien s’y prendre.',
+        text: 'Un grand ménage va plus loin que l’entretien de la semaine : il reprend le logement pièce par pièce, avec les zones que l’on repousse souvent. Bien préparé, il prend moins de temps et donne un meilleur résultat. Voici quand le prévoir, comment préparer le logement et dans quel ordre s’y prendre.',
       },
       { type: 'h2', text: 'Quand prévoir un grand ménage' },
       {
@@ -186,34 +198,15 @@ export const blogPosts: BlogPost[] = [
           'Avant de passer à un entretien régulier, pour partir sur une base propre.',
         ],
       },
-      { type: 'h2', text: 'Quelle formule choisir, et à quel prix' },
-      {
-        type: 'p',
-        text: 'Dans l’application, la taille du logement se compte en chambres. Pour un grand ménage, choisissez le ménage complet :',
-      },
+      { type: 'h2', text: 'Comment préparer votre logement' },
       {
         type: 'ul',
         items: [
-          'Studio : 300 DH pour 2 h.',
-          'Appartement jusqu’à 3 chambres : 380 DH pour 2 h 30.',
-          'Grand appartement ou villa jusqu’à 5 chambres : 450 DH pour 3 h.',
-          'Plus de 5 chambres : 600 DH pour 4 h, ou 700 DH pour 4 h 30 avec le ménage prestige.',
-        ],
-      },
-      {
-        type: 'note',
-        title: 'Produits et matériel inclus',
-        text: 'Les produits et le matériel de nettoyage sont compris dans la prestation. La page Tarifs et l’application font foi : le prix s’affiche avant que vous confirmiez.',
-      },
-      { type: 'h2', text: 'Les options utiles pour un grand ménage' },
-      {
-        type: 'ul',
-        items: [
-          'Four et frigo très sales : 80 DH (30 min).',
-          'Heure supplémentaire : 150 DH, si le logement demande plus de temps.',
-          'Shampouineuse canapé ou tapis : 190 DH pour 1 élément (1 h).',
-          'Repassage : 80 DH (express, 30 min) ou 150 DH (complet, 1 h).',
-          'Terrasse ou balcon : 80 DH dans un studio ; petite terrasse (moins de 10 m²) 80 DH et grande terrasse 150 DH à partir de l’appartement jusqu’à 3 chambres.',
+          'Dégagez les surfaces et le sol des objets qui gênent.',
+          'Mettez à l’abri les papiers et les objets de valeur.',
+          'Notez vos priorités : les pièces ou les zones qui comptent le plus pour vous.',
+          'Repérez les surfaces fragiles : parquet, marbre, tadelakt, cuir.',
+          'Si une équipe intervient, précisez l’accès : adresse exacte, étage, ascenseur, animaux.',
         ],
       },
       { type: 'h2', text: 'Dans quel ordre nettoyer' },
@@ -265,17 +258,11 @@ export const blogPosts: BlogPost[] = [
         title: 'Deux précautions',
         text: 'Ne mélangez jamais l’eau de Javel avec un produit acide (vinaigre, anticalcaire) ou contenant de l’ammoniaque : le mélange dégage des gaz dangereux. Évitez la vapeur sur le parquet, le marbre, le tadelakt, le cuir, le stratifié et le vinyle.',
       },
-      { type: 'h2', text: 'Comment préparer votre logement' },
+      { type: 'h2', text: 'Confier le grand ménage à l’équipe Najem' },
       {
-        type: 'ul',
-        items: [
-          'Dégagez les surfaces et le sol des objets qui gênent.',
-          'Mettez à l’abri les papiers et les objets de valeur.',
-          'Indiquez vos priorités et les surfaces fragiles.',
-          'Précisez l’accès : adresse exacte, étage, ascenseur, animaux.',
-        ],
+        type: 'p',
+        text: 'Dans l’application, le grand ménage correspond au ménage complet : de 300 DH pour un studio (2 h) à 600 DH au-delà de 5 chambres (4 h), et 700 DH pour le ménage prestige (4 h 30). Les produits et le matériel sont inclus. Les options utiles, comme le four et le frigo très sales, l’heure supplémentaire ou le shampouinage d’un canapé, s’ajoutent avec leur prix affiché avant de confirmer.',
       },
-      { type: 'h2', text: 'Réserver votre grand ménage' },
       {
         type: 'p',
         text: 'La réservation se fait dans l’application Najem Clean Service, sur iPhone et Android, au moins 3 heures à l’avance, pour une intervention entre 8 h et 18 h. Elle est confirmée après validation par l’équipe. Vous pouvez la déplacer ou l’annuler gratuitement jusqu’à 24 heures avant. Najem intervient à Casablanca et dans ses alentours ; pour la périphérie, les conditions sont confirmées à partir de votre adresse.',
@@ -283,19 +270,24 @@ export const blogPosts: BlogPost[] = [
     ],
     faq: [
       {
-        question: 'Quel est le prix d’un grand ménage à Casablanca ?',
+        question: 'Comment préparer son logement avant un grand ménage ?',
         answer:
-          'Chez Najem Clean Service, le ménage complet coûte 300 DH pour un studio, 380 DH jusqu’à 3 chambres, 450 DH jusqu’à 5 chambres et 600 DH au-delà. Le ménage prestige, pour plus de 5 chambres, coûte 700 DH.',
+          'Dégagez les surfaces et le sol, mettez à l’abri les papiers et les objets de valeur, et notez vos priorités ainsi que les surfaces fragiles. Si une équipe intervient, précisez l’adresse exacte, l’étage, l’ascenseur et la présence d’animaux.',
       },
       {
-        question: 'Combien de temps dure un grand ménage ?',
+        question: 'Par où commencer un grand ménage ?',
         answer:
-          'Le ménage complet dure de 2 h pour un studio à 4 h au-delà de 5 chambres, et le ménage prestige 4 h 30. Les options ajoutent de la durée, affichée dans l’application.',
+          'Débarrassez et rangez d’abord, puis nettoyez du haut vers le bas et du sec vers l’humide, pièce par pièce, du fond vers la sortie. Les toilettes se font en dernier.',
       },
       {
-        question: 'Faut-il fournir les produits ?',
+        question: 'Faut-il fournir les produits si l’on confie le grand ménage à Najem ?',
         answer: 'Non : les produits et le matériel sont inclus dans la prestation.',
       },
+    ],
+    pagesLiees: [
+      { href: '/services/grand-nettoyage', label: 'Grand ménage à Casablanca' },
+      { href: '/nettoyage-canape-tapis-casablanca', label: 'Nettoyage de canapé et de tapis' },
+      { href: '/tarifs', label: 'Tous les tarifs' },
     ],
     related: ['prix-femme-de-menage-casablanca'],
   },

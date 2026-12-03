@@ -15,6 +15,11 @@ export type ContentBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  /**
+   * Titre de l'onglet et de Google, quand `title` (H1) dépasse 60 caractères
+   * une fois suivi de « | Najem Clean Service ». Écrit tel quel, sans suffixe.
+   */
+  metaTitle?: string;
   /** Meta description + résumé de la carte. */
   description: string;
   /** Réponse directe placée en tête d'article (utile SEO et GEO). */
@@ -32,6 +37,11 @@ export type BlogPost = {
   status: 'brouillon' | 'publie';
   blocks: ContentBlock[];
   faq?: { question: string; answer: string }[];
+  /**
+   * Phrase avec un lien affichée juste sous la réponse clé : sert à renvoyer
+   * vers la page de service qui vise la même recherche.
+   */
+  lienEnTete?: { avant: string; href: string; label: string; apres?: string };
   /** Pages du site liées à l'article (liens internes affichés après la FAQ). */
   pagesLiees?: { href: string; label: string }[];
   related: string[];

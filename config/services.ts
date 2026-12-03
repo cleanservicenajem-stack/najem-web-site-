@@ -32,6 +32,11 @@ export type Service = {
    */
   metaTitle: string;
   /**
+   * Titre H1 de la page dédiée, quand il doit être plus précis que `title`
+   * (qui sert aussi aux menus et aux cartes). Par défaut : `title`.
+   */
+  h1?: string;
+  /**
    * Description de la balise meta, rédigée à la main.
    *
    * Elle l'était auparavant par troncature du résumé, ce qui coupait la phrase
@@ -68,9 +73,11 @@ export const services: Service[] = [
     slug: 'nettoyage-regulier',
     title: 'Ménage régulier',
     shortTitle: 'Régulier',
-    metaTitle: 'Ménage régulier à Casablanca',
+    // « Abonnement » dans le titre (03/12/2026) : c'est le mot recherché.
+    metaTitle: 'Abonnement ménage à Casablanca',
+    h1: 'Ménage régulier à Casablanca',
     metaDescription:
-      "Ménage régulier à domicile à Casablanca : des passages planifiés au rythme que vous fixez, ou un abonnement mensuel.",
+      "Abonnement de ménage à domicile à Casablanca, dès 810 DH par mois pour 4 passages dans un studio. Réservation et suivi dans l'application.",
     benefit: 'Un intérieur propre sans y penser',
     pitch: 'Un abonnement disponible en 3 clics, sur mesure et sans engagement.',
     summary:
@@ -102,6 +109,7 @@ export const services: Service[] = [
     title: 'Ménage ponctuel',
     shortTitle: 'Ponctuel',
     metaTitle: 'Ménage ponctuel à Casablanca',
+    h1: 'Ménage ponctuel à Casablanca',
     metaDescription:
       "Ménage ponctuel à domicile à Casablanca : une intervention unique, sans engagement, avant de recevoir ou au retour de vacances.",
     benefit: 'Une intervention unique, disponible à tout moment depuis votre téléphone',
@@ -161,6 +169,7 @@ export const services: Service[] = [
     title: 'Grand ménage',
     shortTitle: 'Grand ménage',
     metaTitle: 'Grand ménage à domicile à Casablanca',
+    h1: 'Grand ménage à Casablanca',
     metaDescription:
       "Grand ménage à Casablanca : ménage complet dès 300 DH, prestige pour les grandes villas. Produits et matériel inclus, prix affiché avant de réserver.",
     benefit: 'Une remise à niveau complète du logement',

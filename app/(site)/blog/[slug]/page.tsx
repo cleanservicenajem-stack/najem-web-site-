@@ -48,7 +48,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return createMetadata({
-    title: post.title,
+    title: post.metaTitle ?? post.title,
+    titreComplet: Boolean(post.metaTitle),
     description: post.description,
     path: `/blog/${post.slug}`,
     image: post.cover.src,
@@ -159,6 +160,19 @@ export default async function BlogPostPage({ params }: PageProps) {
                     {post.keyAnswer}
                   </p>
                 </div>
+
+                {post.lienEnTete ? (
+                  <p className="mt-6 text-[1rem] leading-relaxed text-ink-soft">
+                    {post.lienEnTete.avant}{' '}
+                    <Link
+                      href={post.lienEnTete.href}
+                      className="font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors duration-300 hover:text-brand-600"
+                    >
+                      {post.lienEnTete.label}
+                    </Link>
+                    {post.lienEnTete.apres ?? '.'}
+                  </p>
+                ) : null}
 
                 <div className="mt-10">
                   <PostBody blocks={post.blocks} />

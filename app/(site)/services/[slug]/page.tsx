@@ -46,6 +46,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
+/**
+ * Liens propres à une prestation, sous « Voir les tarifs » (03/12/2026) :
+ * vers les pages qui ne recevaient presque aucun lien dans le corps du site.
+ */
+const liensService: Record<string, { href: string; label: string }[]> = {
+  'grand-nettoyage': [
+    { href: '/nettoyage-canape-tapis-casablanca', label: 'Nettoyage de canapé et de tapis' },
+    { href: '/blog/grand-menage-casablanca', label: 'Préparer un grand ménage' },
+  ],
+  professionnels: [{ href: '/devis-pro', label: 'Conciergeries et multi-biens' }],
+};
+
 export default async function ServicePage({ params }: PageProps) {
   const { slug } = await params;
   const base = getServiceBySlug(slug);
@@ -68,7 +80,7 @@ export default async function ServicePage({ params }: PageProps) {
 
   return (
     <>
-      <PageHero eyebrow={service.benefit} title={service.title} lead={service.summary} crumbs={crumbs}>
+      <PageHero eyebrow={service.benefit} title={service.h1 ?? service.title} lead={service.summary} crumbs={crumbs}>
         <StoreButtons />
       </PageHero>
 
@@ -168,6 +180,12 @@ export default async function ServicePage({ params }: PageProps) {
                 <div className="mt-6 flex flex-col items-start gap-3">
                   <ArrowLink href="/tarifs">Voir les tarifs</ArrowLink>
                   <ArrowLink href="/femme-de-menage-casablanca">Femme de ménage à Casablanca</ArrowLink>
+                  <ArrowLink href="/application">L’application Najem</ArrowLink>
+                  {(liensService[service.slug] ?? []).map((lien) => (
+                    <ArrowLink key={lien.href} href={lien.href}>
+                      {lien.label}
+                    </ArrowLink>
+                  ))}
                 </div>
               </div>
 

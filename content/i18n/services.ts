@@ -20,12 +20,13 @@ import { communs } from '@/content/i18n/commun';
  */
 export type TexteService = Pick<
   Service,
-  'metaTitle' | 'metaDescription' | 'benefit' | 'pitch' | 'summary' | 'body' | 'includes' | 'goodFor'
+  'metaTitle' | 'h1' | 'metaDescription' | 'benefit' | 'pitch' | 'summary' | 'body' | 'includes' | 'goodFor'
 >;
 
 const anglais: Record<string, TexteService> = {
   'nettoyage-regulier': {
-    metaTitle: 'Regular Home Cleaning in Casablanca',
+    metaTitle: 'Monthly Cleaning Plan in Casablanca',
+    h1: 'Regular Home Cleaning in Casablanca',
     metaDescription:
       'Regular home cleaning in Casablanca: scheduled visits at the pace you choose, or a monthly plan.',
     benefit: 'A clean home without having to think about it',
@@ -49,6 +50,7 @@ const anglais: Record<string, TexteService> = {
   },
   'nettoyage-ponctuel': {
     metaTitle: 'One-Off Home Cleaning in Casablanca',
+    h1: 'One-Off Home Cleaning in Casablanca',
     metaDescription:
       'One-off home cleaning in Casablanca: a single visit with no commitment, before having guests or after a holiday.',
     benefit: 'A single visit, available any time from your phone',
@@ -95,6 +97,7 @@ const anglais: Record<string, TexteService> = {
   },
   'grand-nettoyage': {
     metaTitle: 'Deep Home Cleaning in Casablanca',
+    h1: 'Deep Home Cleaning in Casablanca',
     metaDescription:
       'Deep home cleaning in Casablanca: a complete refresh that goes beyond routine cleaning, for an apartment or a villa.',
     // Première et seconde lignes de l'administration.
@@ -163,7 +166,8 @@ const anglais: Record<string, TexteService> = {
 
 const arabe: Record<string, TexteService> = {
   'nettoyage-regulier': {
-    metaTitle: 'تنظيف منزلي منتظم بالدار البيضاء',
+    metaTitle: 'اشتراك تنظيف المنازل بالدار البيضاء',
+    h1: 'تنظيف منزلي منتظم بالدار البيضاء',
     metaDescription:
       'تنظيف منزلي منتظم بالدار البيضاء: زيارات مبرمجة بالوتيرة التي تختارها، أو اشتراك شهري.',
     benefit: 'منزل نظيف دون أن تشغل بالك به',
@@ -187,6 +191,7 @@ const arabe: Record<string, TexteService> = {
   },
   'nettoyage-ponctuel': {
     metaTitle: 'تنظيف منزلي لمرة واحدة بالدار البيضاء',
+    h1: 'تنظيف منزلي لمرة واحدة بالدار البيضاء',
     metaDescription:
       'تنظيف منزلي لمرة واحدة بالدار البيضاء: تدخل واحد دون التزام، قبل استقبال الضيوف أو عند العودة من العطلة.',
     benefit: 'تدخل واحد، متاح في أي وقت من هاتفك',
@@ -228,6 +233,7 @@ const arabe: Record<string, TexteService> = {
   },
   'grand-nettoyage': {
     metaTitle: 'تنظيف عميق للمنازل بالدار البيضاء',
+    h1: 'تنظيف عميق للمنازل بالدار البيضاء',
     metaDescription:
       'تنظيف عميق للمنازل بالدار البيضاء: تجديد شامل يتجاوز التنظيف المعتاد، لشقة أو فيلا.',
     // Première et seconde lignes de l'administration.

@@ -8,6 +8,7 @@ import { Container } from '@/components/ui/Container';
 import { Accordion } from '@/components/ui/Accordion';
 import { StoreButtons } from '@/components/ui/StoreButtons';
 import { ArrowLink } from '@/components/ui/ArrowLink';
+import { libellesLiensInternes } from '@/config/liens-internes';
 import { FinalCta } from '@/components/home/FinalCta';
 import { Reveal } from '@/components/animations/Reveal';
 import { Stagger, StaggerItem } from '@/components/animations/Stagger';
@@ -463,6 +464,18 @@ export default async function TarifsTraduits({ params }: Props) {
               <div className="mt-7 flex flex-wrap items-center gap-5">
                 <StoreButtons textes={commun.boutiques} />
                 <ArrowLink href={cheminEn(langue, '/contact')}>{t.autres.lien}</ArrowLink>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                <ArrowLink href={cheminEn(langue, '/')}>{libellesLiensInternes[langue].accueil}</ArrowLink>
+                <ArrowLink href={cheminEn(langue, '/femme-de-menage-casablanca')}>
+                  {libellesLiensInternes[langue].femmeDeMenage}
+                </ArrowLink>
+                <ArrowLink href={cheminEn(langue, '/nettoyage-canape-tapis-casablanca')}>
+                  {libellesLiensInternes[langue].canapeTapis}
+                </ArrowLink>
+                <ArrowLink href={cheminEn(langue, '/services')}>
+                  {libellesLiensInternes[langue].services}
+                </ArrowLink>
               </div>
             </div>
           </Reveal>

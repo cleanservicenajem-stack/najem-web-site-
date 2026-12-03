@@ -16,6 +16,7 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { communs } from '@/content/i18n/commun';
 import { clesValeurs, textesAPropos, type CleValeur } from '@/content/i18n/pages/a-propos';
 import { lireLangue } from '@/lib/i18n';
+import { libellesLiensInternes } from '@/config/liens-internes';
 import { createMetadata } from '@/lib/seo';
 import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
 
@@ -164,6 +165,7 @@ export default async function AProposTraduit({ params }: Props) {
             </h2>
           </Reveal>
           <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+            <ArrowLink href={cheminEn(langue, '/')}>{libellesLiensInternes[langue].accueil}</ArrowLink>
             <ArrowLink href={cheminEn(langue, '/services')}>{t.plusLoin.liens.services}</ArrowLink>
             <ArrowLink href={cheminEn(langue, '/application')}>
               {t.plusLoin.liens.application}

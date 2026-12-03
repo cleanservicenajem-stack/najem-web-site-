@@ -42,7 +42,8 @@ export type TextesAccueil = {
 
 const anglais: TextesAccueil = {
   seo: {
-    titre: 'Home Cleaning Services in Casablanca | Najem Clean Service',
+    // 03/12/2026 : différent du titre de /en/services (doublon relevé le 02/12).
+    titre: 'Home Cleaning and Maid Service in Casablanca | Najem',
     description: (prix) =>
       `Cleaning service and maid in Casablanca${prix ? ` from ${prix}` : ''}: one-off cleaning, monthly plan or deep cleaning.`,
   },

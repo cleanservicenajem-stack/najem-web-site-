@@ -5,6 +5,8 @@ import { getContact, hasContactChannel, whatsappHref } from '@/lib/content';
 import { PageHero } from '@/components/layout/PageHero';
 import { Container } from '@/components/ui/Container';
 import { StoreButtons } from '@/components/ui/StoreButtons';
+import { ArrowLink } from '@/components/ui/ArrowLink';
+import { libellesLiensInternes } from '@/config/liens-internes';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { Reveal } from '@/components/animations/Reveal';
 import { StructuredData } from '@/components/seo/StructuredData';
@@ -175,6 +177,12 @@ export default async function ContactTraduit({ params }: Props) {
                       {t.coordonnees.delai.apres}
                     </p>
                   ) : null}
+                  <div className="mt-5 flex flex-col items-start gap-3 border-t border-[var(--border)] pt-4">
+                    <ArrowLink href={cheminEn(langue, '/')}>{libellesLiensInternes[langue].accueil}</ArrowLink>
+                    <ArrowLink href={cheminEn(langue, '/a-propos')}>
+                      {libellesLiensInternes[langue].aPropos}
+                    </ArrowLink>
+                  </div>
                 </div>
               </Reveal>
             </aside>

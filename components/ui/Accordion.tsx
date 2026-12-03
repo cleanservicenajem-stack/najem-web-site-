@@ -1,9 +1,7 @@
 'use client';
 
-import { AnimatePresence, motion } from 'motion/react';
 import { Plus } from 'lucide-react';
 import { useId, useState } from 'react';
-import { EASE_OUT } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
@@ -60,26 +58,32 @@ export function Accordion({ items, defaultOpen = null, className }: AccordionPro
               </button>
             </h3>
 
-            <AnimatePresence initial={false}>
-              {isOpen ? (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  initial={reduceMotion ? false : { height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-                  transition={{ duration: 0.38, ease: EASE_OUT }}
-                  className="overflow-hidden"
-                >
-                  <div className="max-w-2xl space-y-3 pb-6 pe-10 text-[0.975rem] leading-relaxed text-ink-soft">
-                    {item.answer.map((paragraph) => (
-                      <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-                    ))}
-                  </div>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            {/*
+              Réponse toujours présente dans le HTML (référencement, 03/12/2026) :
+              fermée, elle est repliée par une ligne de grille à 0 et rendue
+              inerte (ni focus ni lecteur d'écran). Rien ne change à l'écran.
+            */}
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              inert={!isOpen}
+              className={cn(
+                'grid',
+                reduceMotion
+                  ? 'transition-none'
+                  : 'transition-[grid-template-rows,opacity] duration-[380ms] ease-[var(--ease-out-soft)]',
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+              )}
+            >
+              <div className="overflow-hidden">
+                <div className="max-w-2xl space-y-3 pb-6 pe-10 text-[0.975rem] leading-relaxed text-ink-soft">
+                  {item.answer.map((paragraph) => (
+                    <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         );
       })}
