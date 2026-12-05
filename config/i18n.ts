@@ -74,6 +74,7 @@ export const cheminsTraduits: readonly string[] = [
   '/contact',
   '/femme-de-menage-casablanca',
   '/nettoyage-canape-tapis-casablanca',
+  '/shooting-photo-immobilier-casablanca',
 ];
 
 export const estTraduit = (cheminFr: string): boolean => cheminsTraduits.includes(cheminFr);

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ShootingEncart } from '@/components/pages/ShootingPhoto';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { cheminEn, type LangueTraduite } from '@/config/i18n';
 import { enabledServices, type Service } from '@/config/services';
@@ -135,6 +136,8 @@ export default async function ServicesTraduitsPage({ params }: Props) {
               </StaggerItem>
             ))}
           </Stagger>
+
+          <ShootingEncart langue={langue} />
 
           <Reveal className="mt-14">
             <div className="rounded-3xl border border-[var(--border)] bg-paper p-8 md:p-10">

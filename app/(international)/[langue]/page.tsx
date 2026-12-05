@@ -9,6 +9,7 @@ import { cheminEn, type LangueTraduite } from '@/config/i18n';
 import { mentionOuverture, reservationsOuvertes } from '@/config/ouverture';
 import { enabledServices } from '@/config/services';
 import { libellesLiensInternes } from '@/config/liens-internes';
+import { CHEMIN_SHOOTING, textesShooting } from '@/content/shooting';
 import { communs } from '@/content/i18n/commun';
 import { faqTraduite } from '@/content/i18n/faq';
 import { textesAccueil } from '@/content/i18n/pages/accueil';
@@ -81,6 +82,7 @@ export default async function AccueilTraduit({ params }: Props) {
             href: cheminEn(langue, '/nettoyage-canape-tapis-casablanca'),
             label: libellesLiensInternes[langue].canapeTapis,
           },
+          { href: cheminEn(langue, CHEMIN_SHOOTING), label: textesShooting[langue].tarifs.lien },
         ]}
       />
       <FaqSection

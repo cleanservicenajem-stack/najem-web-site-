@@ -14,6 +14,7 @@ import { Reveal } from '@/components/animations/Reveal';
 import { Stagger, StaggerItem } from '@/components/animations/Stagger';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { AutresPrestations } from '@/components/tarifs/AutresPrestations';
+import { CHEMIN_SHOOTING, blocTarifShooting, textesShooting } from '@/content/shooting';
 import { prestationsFidelite, recharges, shampouineuseSeule } from '@/config/tarifs';
 import { communs } from '@/content/i18n/commun';
 import { textesTarifs } from '@/content/i18n/pages/tarifs';
@@ -431,6 +432,7 @@ export default async function TarifsTraduits({ params }: Props) {
               t.complements.shampouineuse.supplement(commun.prix(shampouineuseSeule.supplement)),
             ],
           },
+          blocTarifShooting(langue, commun.prix),
           {
             titre: t.complements.recharges.titre,
             lignes: recharges.map(({ paye, credit }) =>
@@ -475,6 +477,9 @@ export default async function TarifsTraduits({ params }: Props) {
                 </ArrowLink>
                 <ArrowLink href={cheminEn(langue, '/services')}>
                   {libellesLiensInternes[langue].services}
+                </ArrowLink>
+                <ArrowLink href={cheminEn(langue, CHEMIN_SHOOTING)}>
+                  {textesShooting[langue].tarifs.lien}
                 </ArrowLink>
               </div>
             </div>

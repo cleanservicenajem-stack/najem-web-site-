@@ -12,6 +12,7 @@ import { Reveal } from '@/components/animations/Reveal';
 import { Stagger, StaggerItem } from '@/components/animations/Stagger';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { AutresPrestations } from '@/components/tarifs/AutresPrestations';
+import { CHEMIN_SHOOTING, blocTarifShooting } from '@/content/shooting';
 import { prestationsFidelite, recharges, shampouineuseSeule } from '@/config/tarifs';
 import { createMetadata } from '@/lib/seo';
 import { getSeo, getTexte } from '@/lib/content';
@@ -299,6 +300,7 @@ export default async function TarifsPage() {
               `Élément supplémentaire : ${formaterDh(shampouineuseSeule.supplement)} (${shampouineuseSeule.duree}).`,
             ],
           },
+          blocTarifShooting('fr', formaterDh),
           {
             titre: 'Recharges du porte-monnaie',
             lignes: recharges.map(
@@ -332,6 +334,7 @@ export default async function TarifsPage() {
                 <StoreButtons />
                 <ArrowLink href="/contact">Demande de devis</ArrowLink>
                 <ArrowLink href="/devis-pro">Conciergeries et multi-biens</ArrowLink>
+                <ArrowLink href={CHEMIN_SHOOTING}>Shooting photo immobilier</ArrowLink>
               </div>
             </div>
           </Reveal>

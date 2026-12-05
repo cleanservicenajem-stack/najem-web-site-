@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/layout/PageHero';
 import { DemandePro } from '@/components/pro/DemandePro';
+import { ShootingEncart } from '@/components/pages/ShootingPhoto';
+import { Container } from '@/components/ui/Container';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { createMetadata } from '@/lib/seo';
 import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
@@ -47,6 +49,13 @@ export default function DevisProPage() {
       />
 
       <DemandePro />
+
+      {/* Shooting photo (05/12/2026) : même prix pour les comptes pro, réservé dans l'application. */}
+      <section className="bg-surface pb-16 md:pb-24" aria-label="Shooting photo immobilier">
+        <Container>
+          <ShootingEncart langue="fr" />
+        </Container>
+      </section>
 
       <StructuredData
         id="devis-pro-schema"

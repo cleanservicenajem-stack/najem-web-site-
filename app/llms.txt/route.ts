@@ -1,3 +1,5 @@
+import { CHEMIN_SHOOTING, formulesShooting, livraisonHeures, textesShooting } from '@/content/shooting';
+import { formaterDh } from '@/lib/tarifs';
 import { enabledServices } from '@/config/services';
 import { faqItems } from '@/config/faq';
 import { absoluteUrl, siteConfig } from '@/config/site';
@@ -27,6 +29,10 @@ export async function GET() {
   const services = (await getServicesAffiches(enabledServices))
     .map((service) => `- [${service.title}](${absoluteUrl(`/services/${service.slug}`)}) : ${service.benefit}.`)
     .join('\n');
+
+  const shooting = `photos retouchées pour les annonces de location ou de vente, livrées sous ${livraisonHeures} h : ${formulesShooting
+    .map((formule) => `${textesShooting.fr.prix.logements[formule.id]} ${formaterDh(formule.prix)} (${formule.photos} photos)`)
+    .join(', ')} ; visite virtuelle 360° en option`;
 
   const faq = faqItems
     .slice(0, 6)
@@ -61,6 +67,7 @@ export async function GET() {
 ## Prestations
 
 ${services}
+- [Shooting photo immobilier](${absoluteUrl(CHEMIN_SHOOTING)}) : ${shooting}.
 
 ## Pages principales
 
@@ -71,6 +78,7 @@ ${services}
 - [Tarifs](${absoluteUrl('/tarifs')})
 - [Femme de ménage à Casablanca](${absoluteUrl('/femme-de-menage-casablanca')})
 - [Nettoyage canapé et tapis à Casablanca](${absoluteUrl('/nettoyage-canape-tapis-casablanca')})
+- [Shooting photo immobilier à Casablanca](${absoluteUrl('/shooting-photo-immobilier-casablanca')})
 - [Conciergeries et propriétaires multi-biens, demande de devis](${absoluteUrl('/devis-pro')})
 - [Application mobile](${absoluteUrl('/application')})
 - [À propos](${absoluteUrl('/a-propos')})

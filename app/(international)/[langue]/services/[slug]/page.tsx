@@ -12,6 +12,7 @@ import { PageHero } from '@/components/layout/PageHero';
 import { Container } from '@/components/ui/Container';
 import { StoreButtons } from '@/components/ui/StoreButtons';
 import { ArrowLink } from '@/components/ui/ArrowLink';
+import { CHEMIN_SHOOTING, textesShooting } from '@/content/shooting';
 import { Pill } from '@/components/ui/Pill';
 import { FinalCta } from '@/components/home/FinalCta';
 import { Reveal } from '@/components/animations/Reveal';
@@ -235,6 +236,11 @@ export default async function ServiceTraduitPage({ params }: Props) {
                     {p.encart.femmeDeMenage}
                   </ArrowLink>
                   <ArrowLink href={cheminEn(langue, '/application')}>{p.encart.application}</ArrowLink>
+                  {service.slug === 'professionnels' ? (
+                    <ArrowLink href={cheminEn(langue, CHEMIN_SHOOTING)}>
+                      {textesShooting[langue].tarifs.lien}
+                    </ArrowLink>
+                  ) : null}
                   {service.slug === 'grand-nettoyage' ? (
                     <ArrowLink href={cheminEn(langue, '/nettoyage-canape-tapis-casablanca')}>
                       {p.encart.canapeTapis}

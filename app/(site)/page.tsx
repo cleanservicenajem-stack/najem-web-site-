@@ -5,6 +5,7 @@ import { FaqSection } from '@/components/home/FaqSection';
 import { FinalCta } from '@/components/home/FinalCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { homeFaqItems } from '@/config/faq';
+import { CHEMIN_SHOOTING } from '@/content/shooting';
 import { mentionOuverture, reservationsOuvertes } from '@/config/ouverture';
 import { createMetadata } from '@/lib/seo';
 import { webPageSchema } from '@/lib/schema';
@@ -49,6 +50,7 @@ export default async function HomePage() {
         liensComplementaires={[
           { href: '/femme-de-menage-casablanca', label: 'Femme de ménage à Casablanca' },
           { href: '/tarifs', label: 'Tarifs du ménage à domicile' },
+          { href: CHEMIN_SHOOTING, label: 'Shooting photo immobilier' },
         ]}
       />
       <FaqSection

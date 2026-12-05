@@ -55,7 +55,10 @@ const liensService: Record<string, { href: string; label: string }[]> = {
     { href: '/nettoyage-canape-tapis-casablanca', label: 'Nettoyage de canapé et de tapis' },
     { href: '/blog/grand-menage-casablanca', label: 'Préparer un grand ménage' },
   ],
-  professionnels: [{ href: '/devis-pro', label: 'Conciergeries et multi-biens' }],
+  professionnels: [
+    { href: '/devis-pro', label: 'Conciergeries et multi-biens' },
+    { href: '/shooting-photo-immobilier-casablanca', label: 'Shooting photo pour vos annonces' },
+  ],
 };
 
 export default async function ServicePage({ params }: PageProps) {

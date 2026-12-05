@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ShootingEncart } from '@/components/pages/ShootingPhoto';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { enabledServices } from '@/config/services';
 import { getServicesAffiches, getSeo } from '@/lib/content';
@@ -77,6 +78,8 @@ export default async function ServicesPage() {
               </StaggerItem>
             ))}
           </Stagger>
+
+          <ShootingEncart langue="fr" />
 
           <Reveal className="mt-14">
             <div className="rounded-3xl border border-[var(--border)] bg-paper p-8 md:p-10">
