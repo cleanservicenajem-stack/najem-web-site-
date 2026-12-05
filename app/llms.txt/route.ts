@@ -30,7 +30,7 @@ export async function GET() {
     .map((service) => `- [${service.title}](${absoluteUrl(`/services/${service.slug}`)}) : ${service.benefit}.`)
     .join('\n');
 
-  const shooting = `photos retouchées pour les annonces de location ou de vente, livrées sous ${livraisonHeures} h : ${formulesShooting
+  const shooting = `photos retouchées qui mettent le bien en valeur dans les annonces de location courte durée, de location longue ou de vente, livrées sous ${livraisonHeures} h : ${formulesShooting
     .map((formule) => `${textesShooting.fr.prix.logements[formule.id]} ${formaterDh(formule.prix)} (${formule.photos} photos)`)
     .join(', ')} ; visite virtuelle 360° en option`;
 

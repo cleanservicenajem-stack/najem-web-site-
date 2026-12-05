@@ -227,7 +227,36 @@ export function ShootingPhotoPage({ langue }: { langue: Langue }) {
         <StoreButtons textes={boutiques} />
       </PageHero>
 
-      <section className="bg-surface py-16 md:py-24" aria-labelledby="shooting-fonctionnement">
+      <section className="bg-surface py-16 md:py-24" aria-labelledby="shooting-valeur">
+        <Container>
+          <Reveal>
+            <h2
+              id="shooting-valeur"
+              className="font-display text-[clamp(1.5rem,1.1rem+1.6vw,2.1rem)] font-bold leading-tight text-navy-900"
+            >
+              {t.valeur.titre}
+            </h2>
+            <p className="mt-4 max-w-3xl text-[1.02rem] leading-relaxed text-ink">{t.valeur.intro}</p>
+          </Reveal>
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+            {t.valeur.usages.map((usage) => (
+              <li key={usage.titre} className="rounded-[20px] border border-[var(--border)] bg-paper p-7">
+                <h3 className="font-display text-[1.15rem] font-semibold text-navy-800">{usage.titre}</h3>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">{usage.texte}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 flex max-w-3xl items-start gap-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-brand" aria-hidden="true" />
+            {t.valeur.fidelite}
+          </p>
+        </Container>
+      </section>
+
+      <section
+        className="border-t border-[var(--border)] bg-surface py-16 md:py-24"
+        aria-labelledby="shooting-fonctionnement"
+      >
         <Container>
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)] lg:gap-20">
             <Reveal>

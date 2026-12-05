@@ -8,6 +8,8 @@ import type { Langue } from '@/config/i18n';
  * page Tarifs et les données structurées les lisent ici. À mettre à jour en
  * même temps que l'application.
  *
+ * Axe des textes (Houssam, 05/12) : la mise en valeur du bien. Aucun chiffre
+ * ni promesse mesurée sur l'effet des photos (pas de « +X % »), aucune étude.
  * Volontairement absents : horaires conseillés (non tranchés), assurance,
  * avis, plateformes nommées, chiffres non fournis par Najem.
  */
@@ -54,6 +56,13 @@ export type TextesShooting = {
   meta: { titre: (min: string) => string; description: (min: string) => string };
   fil: { accueil: string; page: string; libelle: string };
   hero: { surtitre: string; titre: string; chapo: (min: string) => string };
+  /** Pourquoi de belles photos : la mise en valeur du bien (demande de Houssam du 05/12). */
+  valeur: {
+    titre: string;
+    intro: string;
+    usages: { titre: string; texte: string }[];
+    fidelite: string;
+  };
   fonctionnement: { titre: string; paragraphes: string[] };
   prix: {
     titre: string;
@@ -102,22 +111,46 @@ const villa = formuleVilla;
 
 const fr: TextesShooting = {
   meta: {
-    titre: (min) => `Shooting photo immobilier à Casablanca dès ${min} | Najem`,
+    titre: () => 'Shooting photo immobilier Casablanca : valorisez votre bien | Najem',
     description: (min) =>
-      `Photographe immobilier à Casablanca : 15 à 40 photos retouchées pour vos annonces, livrées sous ${livraisonHeures} h. Dès ${min}, visite virtuelle 360° en option.`,
+      `De belles photos mettent votre bien en valeur et donnent envie de réserver, de louer ou d’acheter. Shooting photo immobilier à Casablanca dès ${min}, livré sous ${livraisonHeures} h.`,
   },
   fil: { accueil: 'Accueil', page: 'Shooting photo immobilier', libelle: 'Fil d’Ariane' },
   hero: {
     surtitre: 'Photographe immobilier à Casablanca',
     titre: 'Shooting photo immobilier à Casablanca',
     chapo: (min) =>
-      `Votre bien mérite d’être vu sous son meilleur jour. Un photographe se déplace chez vous, puis chaque photo est retouchée et livrée sous ${livraisonHeures} h, prête pour vos annonces. Dès ${min}, réservation dans l’application.`,
+      `Sur une annonce, ce sont les photos qu’on regarde en premier. Des photos lumineuses et soignées mettent votre bien en valeur, attirent les regards et donnent envie d’en savoir plus. Notre photographe se déplace chez vous ; chaque photo est retouchée et livrée sous ${livraisonHeures} h. Dès ${min}, réservation dans l’application.`,
+  },
+  valeur: {
+    titre: 'Une belle photo met votre bien en valeur',
+    intro:
+      'Avant de visiter, de réserver ou d’appeler, on regarde les photos. Ce sont elles qui donnent la première impression : un logement bien photographié se remarque parmi les autres annonces, inspire confiance et donne envie d’aller plus loin.',
+    usages: [
+      {
+        titre: 'Location courte durée',
+        texte:
+          'Les voyageurs choisissent souvent sur les photos. Des pièces lumineuses et accueillantes font ressortir votre annonce et donnent envie de réserver.',
+      },
+      {
+        titre: 'Location longue durée',
+        texte:
+          'Des photos claires et fidèles montrent le logement tel qu’il est. Les futurs locataires se projettent avant même la visite.',
+      },
+      {
+        titre: 'Vente',
+        texte:
+          'Un appartement ou une villa mis en valeur fait bonne impression dès l’annonce. Les photos soulignent les volumes, la lumière et les finitions, et donnent envie de visiter.',
+      },
+    ],
+    fidelite:
+      'Mettre en valeur, ce n’est pas tromper : nos retouches corrigent la lumière, les couleurs et les lignes, sans rien changer au bien.',
   },
   fonctionnement: {
     titre: 'Comment se passe le shooting',
     paragraphes: [
       'Notre photographe se déplace chez vous avec un équipement professionnel. Chaque pièce est cadrée en lumière naturelle, puis chaque photo est retouchée une à une : lumière, couleurs, lignes droites.',
-      'Le résultat : des photos nettes et fidèles, prêtes pour vos annonces de location courte durée, de location longue ou de vente. Le shooting dure 1 h sur place, quelle que soit la taille du logement.',
+      'Le résultat : des photos nettes, lumineuses et fidèles, qui présentent votre bien sous son meilleur jour dans vos annonces de location courte durée, de location longue ou de vente. Le shooting dure 1 h sur place, quelle que soit la taille du logement.',
     ],
   },
   prix: {
@@ -136,7 +169,7 @@ const fr: TextesShooting = {
   },
   portfolio: {
     titre: 'Un shooting Najem, en images',
-    texte: 'Photos d’un studio à Casablanca, prises en lumière naturelle et retouchées une à une.',
+    texte: 'Un studio à Casablanca, mis en valeur en lumière naturelle et retouché photo par photo.',
     alts: [
       'Salon d’un studio à Casablanca, canapé d’angle et baie vitrée',
       'Coin repas avec table ronde et miroir doré',
@@ -150,7 +183,7 @@ const fr: TextesShooting = {
   visite: {
     titre: 'Option visite virtuelle 360°',
     texte: (petit, grand) =>
-      `Une visite complète du logement, pièce par pièce, pour les visiteurs qui découvrent le bien à distance. En option du shooting : +${petit} pour un studio ou un appartement jusqu’à 3 chambres, +${grand} pour un grand appartement ou une villa, avec ${duree360Minutes} min de plus sur place.`,
+      `Une visite complète du logement, pièce par pièce : vos visiteurs découvrent le bien à distance, comme s’ils y étaient. En option du shooting : +${petit} pour un studio ou un appartement jusqu’à 3 chambres, +${grand} pour un grand appartement ou une villa, avec ${duree360Minutes} min de plus sur place.`,
   },
   inclus: {
     titre: 'Ce qui est inclus',
@@ -193,6 +226,12 @@ const fr: TextesShooting = {
     titre: 'Questions fréquentes',
     items: [
       {
+        id: 'shooting-pourquoi',
+        question: 'Pourquoi soigner les photos d’une annonce immobilière ?',
+        reponse: () =>
+          'Parce que les photos sont la première chose que l’on regarde. Des photos lumineuses et soignées mettent le bien en valeur, attirent l’attention sur l’annonce, inspirent confiance et donnent envie de réserver, de louer ou de visiter pour acheter. C’est vrai en location courte durée, en location longue comme pour une vente.',
+      },
+      {
         id: 'shooting-prix',
         question: 'Combien coûte un shooting photo immobilier à Casablanca ?',
         reponse: (p) =>
@@ -233,7 +272,7 @@ const fr: TextesShooting = {
   schema: {
     nomPage: 'Shooting photo immobilier à Casablanca — Najem Clean Service',
     descriptionPage:
-      'Shooting photo immobilier à Casablanca : photos retouchées pour les annonces de location ou de vente, livrées sous 48 h, avec visite virtuelle 360° en option. Prix et réservation.',
+      'Shooting photo immobilier à Casablanca pour mettre votre bien en valeur : photos retouchées pour vos annonces de location courte durée, de location longue ou de vente, livrées sous 48 h, visite virtuelle 360° en option.',
     nomService: 'Shooting photo immobilier à Casablanca',
     typeService: 'Photographie immobilière',
     offre: (logement, photos) => `Shooting photo - ${logement} (${photos} photos retouchées)`,
@@ -243,7 +282,7 @@ const fr: TextesShooting = {
     surtitre: 'Nouveau',
     titre: 'Shooting photo immobilier',
     texte: (min) =>
-      `Des photos retouchées de votre logement pour vos annonces de location ou de vente, livrées sous ${livraisonHeures} h. Dès ${min}, visite virtuelle 360° en option.`,
+      `De belles photos pour mettre votre logement en valeur et donner envie de réserver, de louer ou d’acheter. Retouchées et livrées sous ${livraisonHeures} h, dès ${min}.`,
     lien: 'Découvrir le shooting photo',
   },
   tarifs: {
@@ -256,22 +295,46 @@ const fr: TextesShooting = {
 
 const en: TextesShooting = {
   meta: {
-    titre: (min) => `Real Estate Photography in Casablanca from ${min} | Najem`,
+    titre: () => 'Real Estate Photo Shoot in Casablanca: Showcase Your Property | Najem',
     description: (min) =>
-      `Property photographer in Casablanca: 15 to 40 edited photos for your listings, delivered within ${livraisonHeures} hours. From ${min}, 360° virtual tour as an option.`,
+      `Great photos show your property at its best and make people want to book, rent or buy. Real estate photo shoot in Casablanca from ${min}, delivered within ${livraisonHeures} hours.`,
   },
   fil: { accueil: 'Home', page: 'Real estate photo shoot', libelle: 'Breadcrumb' },
   hero: {
     surtitre: 'Property photographer in Casablanca',
     titre: 'Real estate photo shoot in Casablanca',
     chapo: (min) =>
-      `Your property deserves to be seen at its best. A photographer comes to you, then every photo is edited and delivered within ${livraisonHeures} hours, ready for your listings. From ${min}, booked in the app.`,
+      `On a listing, the photos are what people look at first. Bright, well-composed photos show your property at its best, catch the eye and make people want to know more. Our photographer comes to you; every photo is edited and delivered within ${livraisonHeures} hours. From ${min}, booked in the app.`,
+  },
+  valeur: {
+    titre: 'A great photo shows your property at its best',
+    intro:
+      'Before visiting, booking or calling, people look at the photos. They make the first impression: a well-photographed property stands out among other listings, builds trust and makes people want to take the next step.',
+    usages: [
+      {
+        titre: 'Short-term rental',
+        texte:
+          'Guests often choose from the photos. Bright, welcoming rooms make your listing stand out and make people want to book.',
+      },
+      {
+        titre: 'Long-term rental',
+        texte:
+          'Clear, faithful photos show the property as it really is. Future tenants can picture themselves there before they even visit.',
+      },
+      {
+        titre: 'Sale',
+        texte:
+          'An apartment or villa shown at its best makes a good impression from the listing onwards. The photos bring out the space, the light and the finishes, and make people want to visit.',
+      },
+    ],
+    fidelite:
+      'Showing at its best does not mean misleading: our editing corrects light, colours and lines without changing anything about the property.',
   },
   fonctionnement: {
     titre: 'How the photo shoot works',
     paragraphes: [
       'Our photographer comes to your home with professional equipment. Each room is framed in natural light, then every photo is edited one by one: light, colours, straight lines.',
-      'The result: sharp, faithful photos, ready for your short-term rental, long-term rental or sale listings. The shoot lasts 1 hour on site, whatever the size of the property.',
+      'The result: sharp, bright and faithful photos that present your property at its best in your short-term rental, long-term rental or sale listings. The shoot lasts 1 hour on site, whatever the size of the property.',
     ],
   },
   prix: {
@@ -290,7 +353,7 @@ const en: TextesShooting = {
   },
   portfolio: {
     titre: 'A Najem photo shoot, in pictures',
-    texte: 'Photos of a studio in Casablanca, taken in natural light and edited one by one.',
+    texte: 'A studio in Casablanca, shown at its best in natural light and edited photo by photo.',
     alts: [
       'Living room of a studio in Casablanca, corner sofa and glass door',
       'Dining corner with a round table and a gold mirror',
@@ -304,7 +367,7 @@ const en: TextesShooting = {
   visite: {
     titre: '360° virtual tour option',
     texte: (petit, grand) =>
-      `A complete tour of the property, room by room, for visitors who discover it remotely. As an option to the shoot: +${petit} for a studio or an apartment up to 3 bedrooms, +${grand} for a large apartment or a villa, with ${duree360Minutes} more minutes on site.`,
+      `A complete tour of the property, room by room: your visitors discover it remotely, as if they were there. As an option to the shoot: +${petit} for a studio or an apartment up to 3 bedrooms, +${grand} for a large apartment or a villa, with ${duree360Minutes} more minutes on site.`,
   },
   inclus: {
     titre: 'What is included',
@@ -346,6 +409,12 @@ const en: TextesShooting = {
     titre: 'Frequently asked questions',
     items: [
       {
+        id: 'shooting-pourquoi',
+        question: 'Why do great photos matter for a property listing?',
+        reponse: () =>
+          'Because the photos are the first thing people look at. Bright, well-composed photos show the property at its best, draw attention to the listing, build trust and make people want to book, rent or visit with a view to buying. This is true for short-term rentals, long-term rentals and sales alike.',
+      },
+      {
         id: 'shooting-prix',
         question: 'How much does a real estate photo shoot cost in Casablanca?',
         reponse: (p) =>
@@ -386,7 +455,7 @@ const en: TextesShooting = {
   schema: {
     nomPage: 'Real estate photo shoot in Casablanca — Najem Clean Service',
     descriptionPage:
-      'Real estate photo shoot in Casablanca: edited photos for rental or sale listings, delivered within 48 hours, with an optional 360° virtual tour. Prices and booking.',
+      'Real estate photo shoot in Casablanca to show your property at its best: edited photos for short-term rental, long-term rental or sale listings, delivered within 48 hours, optional 360° virtual tour.',
     nomService: 'Real estate photo shoot in Casablanca',
     typeService: 'Real estate photography',
     offre: (logement, photos) => `Photo shoot - ${logement} (${photos} edited photos)`,
@@ -396,7 +465,7 @@ const en: TextesShooting = {
     surtitre: 'New',
     titre: 'Real estate photo shoot',
     texte: (min) =>
-      `Edited photos of your property for rental or sale listings, delivered within ${livraisonHeures} hours. From ${min}, 360° virtual tour as an option.`,
+      `Great photos to show your property at its best and make people want to book, rent or buy. Edited and delivered within ${livraisonHeures} hours, from ${min}.`,
     lien: 'Discover the photo shoot',
   },
   tarifs: {
@@ -409,22 +478,46 @@ const en: TextesShooting = {
 
 const ar: TextesShooting = {
   meta: {
-    titre: (min) => `تصوير عقاري بالدار البيضاء ابتداءً من ${min} | Najem`,
+    titre: () => 'تصوير عقاري بالدار البيضاء: أبرز جمال عقارك | Najem',
     description: (min) =>
-      `مصور عقاري بالدار البيضاء: من 15 إلى 40 صورة معدّلة لإعلاناتك، تُسلَّم خلال ${livraisonHeures} ساعة. ابتداءً من ${min}، مع جولة افتراضية 360° كخيار إضافي.`,
+      `الصور الجميلة تُبرز قيمة عقارك وتُشجّع على الحجز أو الكراء أو الشراء. تصوير عقاري بالدار البيضاء ابتداءً من ${min}، يُسلَّم خلال ${livraisonHeures} ساعة.`,
   },
   fil: { accueil: 'الرئيسية', page: 'التصوير العقاري', libelle: 'مسار التنقل' },
   hero: {
     surtitre: 'مصور عقاري بالدار البيضاء',
     titre: 'التصوير العقاري بالدار البيضاء',
     chapo: (min) =>
-      `عقارك يستحق أن يُرى في أفضل حالاته. ينتقل المصور إلى منزلك، ثم تُعدَّل كل صورة وتُسلَّم خلال ${livraisonHeures} ساعة، جاهزة لإعلاناتك. ابتداءً من ${min}، والحجز من التطبيق.`,
+      `في أي إعلان، الصور هي أول ما يُنظر إليه. الصور المضيئة والمتقنة تُبرز قيمة عقارك وتلفت الأنظار وتُثير الرغبة في معرفة المزيد. ينتقل مصورنا إلى منزلك، وتُعدَّل كل صورة وتُسلَّم خلال ${livraisonHeures} ساعة. ابتداءً من ${min}، والحجز من التطبيق.`,
+  },
+  valeur: {
+    titre: 'الصورة الجميلة تُبرز قيمة عقارك',
+    intro:
+      'قبل الزيارة أو الحجز أو الاتصال، ينظر الناس إلى الصور. فهي التي تصنع الانطباع الأول: العقار المصوَّر بعناية يتميّز بين الإعلانات الأخرى، ويبعث على الثقة، ويُشجّع على الخطوة التالية.',
+    usages: [
+      {
+        titre: 'الكراء القصير',
+        texte:
+          'كثيرا ما يختار المسافرون من خلال الصور. الغرف المضيئة والمريحة تجعل إعلانك يبرز وتُشجّع على الحجز.',
+      },
+      {
+        titre: 'الكراء الطويل',
+        texte:
+          'الصور الواضحة والوفية تُظهر المسكن كما هو. فيتخيّل المكترون أنفسهم فيه حتى قبل الزيارة.',
+      },
+      {
+        titre: 'البيع',
+        texte:
+          'الشقة أو الفيلا المعروضة في أبهى حلّة تترك انطباعا جيدا منذ الإعلان. الصور تُبرز المساحات والإضاءة والتشطيبات، وتُشجّع على الزيارة.',
+      },
+    ],
+    fidelite:
+      'إبراز القيمة لا يعني التضليل: تعديلاتنا تُصحّح الإضاءة والألوان والخطوط، دون تغيير أي شيء في العقار.',
   },
   fonctionnement: {
     titre: 'كيف تجري جلسة التصوير',
     paragraphes: [
       'ينتقل مصورنا إلى منزلك بمعدات احترافية. تُصوَّر كل غرفة في الضوء الطبيعي، ثم تُعدَّل كل صورة على حدة: الإضاءة والألوان واستقامة الخطوط.',
-      'النتيجة: صور واضحة ووفية للواقع، جاهزة لإعلانات الكراء القصير أو الكراء الطويل أو البيع. تدوم جلسة التصوير ساعة واحدة في عين المكان، مهما كانت مساحة المسكن.',
+      'النتيجة: صور واضحة ومضيئة ووفية للواقع، تقدّم عقارك في أفضل حالاته في إعلانات الكراء القصير أو الكراء الطويل أو البيع. تدوم جلسة التصوير ساعة واحدة في عين المكان، مهما كانت مساحة المسكن.',
     ],
   },
   prix: {
@@ -443,7 +536,7 @@ const ar: TextesShooting = {
   },
   portfolio: {
     titre: 'جلسة تصوير من Najem بالصور',
-    texte: 'صور استوديو بالدار البيضاء، التُقطت في الضوء الطبيعي وعُدِّلت كل صورة على حدة.',
+    texte: 'استوديو بالدار البيضاء في أبهى حلّة، صُوِّر في الضوء الطبيعي وعُدِّلت كل صورة على حدة.',
     alts: [
       'صالون استوديو بالدار البيضاء، أريكة زاوية وباب زجاجي',
       'ركن الطعام مع طاولة مستديرة ومرآة ذهبية',
@@ -457,7 +550,7 @@ const ar: TextesShooting = {
   visite: {
     titre: 'خيار الجولة الافتراضية 360°',
     texte: (petit, grand) =>
-      `جولة كاملة في المسكن، غرفة بغرفة، للزوار الذين يكتشفونه عن بُعد. خيار إضافي لجلسة التصوير: +${petit} للاستوديو أو الشقة حتى 3 غرف نوم، و+${grand} للشقة الكبيرة أو الفيلا، مع ${duree360Minutes} دقيقة إضافية في عين المكان.`,
+      `جولة كاملة في المسكن، غرفة بغرفة: يكتشف زوارك العقار عن بُعد وكأنهم فيه. خيار إضافي لجلسة التصوير: +${petit} للاستوديو أو الشقة حتى 3 غرف نوم، و+${grand} للشقة الكبيرة أو الفيلا، مع ${duree360Minutes} دقيقة إضافية في عين المكان.`,
   },
   inclus: {
     titre: 'ما تشمله الخدمة',
@@ -499,6 +592,12 @@ const ar: TextesShooting = {
     titre: 'أسئلة شائعة',
     items: [
       {
+        id: 'shooting-pourquoi',
+        question: 'لماذا يجب الاعتناء بصور الإعلان العقاري؟',
+        reponse: () =>
+          'لأن الصور هي أول ما يُنظر إليه. الصور المضيئة والمتقنة تُبرز قيمة العقار، وتلفت الانتباه إلى الإعلان، وتبعث على الثقة، وتُشجّع على الحجز أو الكراء أو الزيارة بهدف الشراء. وهذا يصدق على الكراء القصير والكراء الطويل والبيع على حد سواء.',
+      },
+      {
         id: 'shooting-prix',
         question: 'كم تكلف جلسة تصوير عقاري بالدار البيضاء؟',
         reponse: (p) =>
@@ -539,7 +638,7 @@ const ar: TextesShooting = {
   schema: {
     nomPage: 'التصوير العقاري بالدار البيضاء — Najem Clean Service',
     descriptionPage:
-      'التصوير العقاري بالدار البيضاء: صور معدّلة لإعلانات الكراء أو البيع، تُسلَّم خلال 48 ساعة، مع جولة افتراضية 360° كخيار. الأسعار والحجز.',
+      'التصوير العقاري بالدار البيضاء لإبراز قيمة عقارك: صور معدّلة لإعلانات الكراء القصير أو الكراء الطويل أو البيع، تُسلَّم خلال 48 ساعة، مع جولة افتراضية 360° كخيار.',
     nomService: 'التصوير العقاري بالدار البيضاء',
     typeService: 'التصوير العقاري',
     offre: (logement, photos) => `جلسة تصوير - ${logement} (${photos} صورة معدّلة)`,
@@ -549,7 +648,7 @@ const ar: TextesShooting = {
     surtitre: 'جديد',
     titre: 'التصوير العقاري',
     texte: (min) =>
-      `صور معدّلة لمسكنك لإعلانات الكراء أو البيع، تُسلَّم خلال ${livraisonHeures} ساعة. ابتداءً من ${min}، مع جولة افتراضية 360° كخيار.`,
+      `صور جميلة تُبرز قيمة مسكنك وتُشجّع على الحجز أو الكراء أو الشراء. معدّلة وتُسلَّم خلال ${livraisonHeures} ساعة، ابتداءً من ${min}.`,
     lien: 'اكتشف التصوير العقاري',
   },
   tarifs: {
