@@ -38,6 +38,41 @@ const areaServed = (): JsonLd | JsonLd[] => {
   return villes.length > 0 ? villes : pays;
 };
 
+/**
+ * Comptes officiels déclarés seulement dans `sameAs` (pas dans le pied de
+ * page). TikTok confirmé par Houssam le 08/12/2026 : @najem.cleanservice.
+ * Facebook et LinkedIn : à ajouter quand leurs adresses seront confirmées.
+ */
+const comptesSupplementaires = ['https://www.tiktok.com/@najem.cleanservice'];
+
+/** Prix d'entrée de la grille de l'application (ménage express studio). */
+const PRIX_DES = 'dès 200 DH';
+
+/** Service client : 7j/7, de 8h à 20h (décision du 22/11/2026). */
+const horairesServiceClient: JsonLd = {
+  '@type': 'OpeningHoursSpecification',
+  dayOfWeek: [
+    'https://schema.org/Monday',
+    'https://schema.org/Tuesday',
+    'https://schema.org/Wednesday',
+    'https://schema.org/Thursday',
+    'https://schema.org/Friday',
+    'https://schema.org/Saturday',
+    'https://schema.org/Sunday',
+  ],
+  opens: '08:00',
+  closes: '20:00',
+};
+
+/**
+ * Entité principale : Organization et entreprise locale
+ * (HomeAndConstructionBusiness, sous-type de LocalBusiness ; schema.org n'a
+ * pas de type « CleaningService »).
+ *
+ * Aucune adresse postale n'est émise : le siège est une domiciliation, qui ne
+ * se déclare pas comme lieu d'accueil des clients. La zone d'activité passe
+ * par `areaServed`.
+ */
 export const organizationSchema = async (): Promise<JsonLd> => {
   const { social } = siteConfig;
   const [contact, resume] = await Promise.all([getContact(), getTexte('geo.resume')]);
@@ -51,23 +86,14 @@ export const organizationSchema = async (): Promise<JsonLd> => {
             email: contact.email ?? undefined,
             telephone: contact.phone ?? undefined,
             availableLanguage: ['fr'],
+            areaServed: siteConfig.primaryMarket.countryCode,
+            hoursAvailable: horairesServiceClient,
           }),
         ]
       : undefined;
 
-  const address = contact.address
-    ? {
-        '@type': 'PostalAddress',
-        streetAddress: contact.address.street,
-        addressLocality: contact.address.city,
-        postalCode: contact.address.postalCode,
-        addressRegion: contact.address.region,
-        addressCountry: contact.address.countryCode,
-      }
-    : undefined;
-
   return cleanUndefined({
-    '@type': 'Organization',
+    '@type': ['Organization', 'HomeAndConstructionBusiness'],
     '@id': ORGANIZATION_ID,
     name: siteConfig.name,
     url: siteConfig.url,
@@ -79,13 +105,17 @@ export const organizationSchema = async (): Promise<JsonLd> => {
       caption: `Logo ${siteConfig.name}`,
     },
     image: absoluteUrl('/images/og/og-default.png'),
-    knowsLanguage: ['fr'],
-    address,
+    telephone: contact.phone ?? undefined,
+    email: contact.email ?? undefined,
+    priceRange: PRIX_DES,
+    currenciesAccepted: 'MAD',
+    knowsLanguage: ['fr', 'ar', 'en'],
     contactPoint,
     sameAs: [
       siteConfig.apps.ios.url,
       siteConfig.apps.android.url,
       ...social.map((item) => item.href),
+      ...comptesSupplementaires,
     ],
     areaServed: areaServed(),
     makesOffer: {
