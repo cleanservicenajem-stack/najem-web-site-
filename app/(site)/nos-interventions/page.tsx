@@ -28,7 +28,7 @@ import {
 
 const TITRE = 'Nos interventions de ménage à Casablanca en photos | Najem';
 const DESCRIPTION =
-  'Photos de vraies interventions Najem à Casablanca : salons, cuisines, tapis, logements de location courte durée. Le résultat, pièce par pièce.';
+  'Photos de vraies interventions Najem à Casablanca : salon, cuisine et coin repas après le ménage, shampouinage de canapé. Le résultat, pièce par pièce.';
 
 export function generateMetadata(): Metadata {
   return createMetadata({
@@ -60,7 +60,7 @@ const galerieSchema = (): JsonLd => ({
     creator: { '@id': ORGANIZATION_ID },
     copyrightNotice: `© ${siteConfig.name}`,
     width: 1080,
-    height: 810,
+    height: 1350,
   })),
 });
 
@@ -82,7 +82,7 @@ export default function NosInterventionsPage() {
       <PageHero
         eyebrow="En images"
         title="Nos interventions à Casablanca"
-        lead="Des photos prises pendant de vraies missions de l’équipe Najem : salons, cuisines, tapis, logements de location courte durée. Pas de mise en scène, pas de visage, et toujours avec l’accord du client."
+        lead="Des photos prises pendant de vraies missions de l’équipe Najem : un studio après le ménage, un canapé shampouiné. Pas de mise en scène, pas de visage, et toujours avec l’accord du client."
         crumbs={crumbs}
       />
 
@@ -104,9 +104,9 @@ export default function NosInterventionsPage() {
                       src={photo.src}
                       alt={photo.alt}
                       width={1080}
-                      height={810}
+                      height={1350}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="aspect-[4/3] h-auto w-full object-cover"
+                      className="aspect-[4/5] h-auto w-full object-cover"
                       priority={index < 2}
                     />
                     <figcaption className="flex items-center justify-between gap-3 px-5 py-4 text-[0.925rem]">
