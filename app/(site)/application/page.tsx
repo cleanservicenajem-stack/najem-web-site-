@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { Bell, CalendarClock, CreditCard, MessageSquareText, Smartphone } from 'lucide-react';
-import { siteConfig } from '@/config/site';
 import { appFaqItems } from '@/config/faq';
 import { PageHero } from '@/components/layout/PageHero';
 import { Container } from '@/components/ui/Container';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
-import { AppleGlyph, GooglePlayGlyph, StoreButtons } from '@/components/ui/StoreButtons';
+import { AppleGlyph, GooglePlayGlyph } from '@/components/ui/StoreButtons';
+import { LienBoutique } from '@/components/ui/LienBoutique';
+import {
+  BarreTelechargement,
+  BlocTelechargement,
+  detecterSysteme,
+} from '@/components/application/Telechargement';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { FaqSection } from '@/components/home/FaqSection';
 import { FinalCta } from '@/components/home/FinalCta';
@@ -15,6 +21,8 @@ import { FloatingPhone } from '@/components/animations/FloatingPhone';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { createMetadata } from '@/lib/seo';
 import { getSeo } from '@/lib/content';
+import { formaterDh, getGrilleTarifaire } from '@/lib/tarifs';
+import { fourchette } from '@/lib/landing';
 import {
   breadcrumbSchema,
   faqSchema,
@@ -64,28 +72,44 @@ const platforms = [
     icon: AppleGlyph,
     label: 'iPhone',
     detail: 'Disponible sur l’App Store',
-    href: siteConfig.apps.ios.url,
+    boutique: 'ios' as const,
   },
   {
     icon: GooglePlayGlyph,
     label: 'Android',
     detail: 'Disponible sur Google Play',
-    href: siteConfig.apps.android.url,
+    boutique: 'android' as const,
   },
 ];
 
+/** Points forts repris du texte de l'application (CLAUDE.md, section 5). */
+const atouts = [
+  'Produits et matériel inclus',
+  'Prestataires sélectionnés et vérifiés',
+  'Réservation en quelques étapes',
+  'Modifiable gratuitement jusqu’à 24 h avant',
+];
+
 export default async function ApplicationPage() {
-  const { description } = await getSeo('application');
+  const [{ description }, grille, entetes] = await Promise.all([
+    getSeo('application'),
+    getGrilleTarifaire(),
+    headers(),
+  ]);
+  const systeme = detecterSysteme(entetes.get('user-agent') ?? '');
+  const prix = fourchette(grille);
+  const prixMin = prix ? formaterDh(prix.min) : null;
 
   return (
     <>
       <PageHero
         eyebrow="iOS et Android"
         title="L’application Najem Clean Service"
-        lead="Tout le service tient dans une application : la réservation, les rendez-vous, les échanges et le suivi. Elle se télécharge gratuitement depuis l’App Store et Google Play."
+        lead="Réservez votre ménage à Casablanca depuis votre téléphone. L’application est gratuite sur Google Play et l’App Store."
         crumbs={crumbs}
+        immediat
       >
-        <StoreButtons />
+        <BlocTelechargement systeme={systeme} prixMin={prixMin} atouts={atouts} />
       </PageHero>
 
       {/* Réponse directe — bloc facilement extractible */}
@@ -115,10 +139,8 @@ export default async function ApplicationPage() {
               <Stagger className="mt-9 grid gap-4 sm:grid-cols-2" stagger={0.07}>
                 {platforms.map((platform) => (
                   <StaggerItem key={platform.label}>
-                    <a
-                      href={platform.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <LienBoutique
+                      boutique={platform.boutique}
                       className="group flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-paper/60 p-5 transition-all duration-400 hover:-translate-y-0.5 hover:border-brand-line-strong hover:bg-surface"
                     >
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-brand-600 shadow-[var(--shadow-soft)]">
@@ -130,7 +152,7 @@ export default async function ApplicationPage() {
                         </span>
                         <span className="text-[0.875rem] text-ink-soft">{platform.detail}</span>
                       </span>
-                    </a>
+                    </LienBoutique>
                   </StaggerItem>
                 ))}
               </Stagger>
@@ -243,7 +265,7 @@ export default async function ApplicationPage() {
           </Stagger>
 
           <Reveal className="mt-12">
-            <StoreButtons />
+            <BlocTelechargement systeme={systeme} prixMin={null} atouts={[]} />
           </Reveal>
         </Container>
       </section>
@@ -258,6 +280,10 @@ export default async function ApplicationPage() {
       />
 
       <FinalCta />
+
+      {/* Place laissée sous le pied de page pour la barre fixe du téléphone. */}
+      <div aria-hidden="true" className="h-24 md:hidden" />
+      <BarreTelechargement systeme={systeme} />
 
       <StructuredData
         id="application-schema"

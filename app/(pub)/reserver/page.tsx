@@ -13,6 +13,7 @@ import { createMetadata } from '@/lib/seo';
 import { formaterDh, getGrilleTarifaire } from '@/lib/tarifs';
 import { fourchette } from '@/lib/landing';
 import { cn } from '@/lib/utils';
+import { LienBoutique } from '@/components/ui/LienBoutique';
 
 /**
  * Page d'arrivée des publicités (TikTok, Facebook, Instagram, Google), ajoutée
@@ -46,15 +47,15 @@ const detecterSysteme = (agent: string): Systeme => {
 };
 
 const boutons = {
-  ios: { href: '/reserver/app-store', haut: 'Télécharger dans l’', bas: 'App Store', Glyphe: AppleGlyph },
-  android: { href: '/reserver/google-play', haut: 'Disponible sur', bas: 'Google Play', Glyphe: GooglePlayGlyph },
+  ios: { haut: 'Télécharger dans l’', bas: 'App Store', Glyphe: AppleGlyph },
+  android: { haut: 'Disponible sur', bas: 'Google Play', Glyphe: GooglePlayGlyph },
 } as const;
 
 function BoutonBoutique({ boutique, principal }: { boutique: 'ios' | 'android'; principal: boolean }) {
-  const { href, haut, bas, Glyphe } = boutons[boutique];
+  const { haut, bas, Glyphe } = boutons[boutique];
   return (
-    <a
-      href={href}
+    <LienBoutique
+      boutique={boutique}
       className={cn(
         'flex items-center justify-center gap-3 rounded-2xl px-5 transition-transform duration-300 active:scale-[0.98]',
         principal
@@ -69,7 +70,7 @@ function BoutonBoutique({ boutique, principal }: { boutique: 'ios' | 'android'; 
           {bas}
         </span>
       </span>
-    </a>
+    </LienBoutique>
   );
 }
 

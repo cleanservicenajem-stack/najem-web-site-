@@ -13,7 +13,18 @@ type PageHeroProps = {
   libelleFil?: string;
   children?: ReactNode;
   className?: string;
+  /**
+   * Affiche le titre et les boutons tout de suite, sans apparition animée :
+   * pour les pages d'arrivée des publicités, où le bouton doit être visible
+   * avant même le chargement du JavaScript.
+   */
+  immediat?: boolean;
 };
+
+/** Même place qu'un `Reveal`, sans animation. */
+function Immediat({ children }: { children: ReactNode; y?: number; delay?: number }) {
+  return <div>{children}</div>;
+}
 
 /**
  * En-tête commun aux pages intérieures : le fond remonte derrière le header
@@ -27,7 +38,11 @@ export function PageHero({
   libelleFil,
   children,
   className,
+  immediat = false,
 }: PageHeroProps) {
+  // Sans animation, chaque bloc est un simple conteneur.
+  const Apparition = immediat ? Immediat : Reveal;
+
   return (
     <section
       className={cn(
@@ -45,33 +60,33 @@ export function PageHero({
 
         <div className="mt-8 max-w-3xl">
           {eyebrow ? (
-            <Reveal y={10}>
+            <Apparition y={10}>
               <p className="flex items-center gap-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-brand-600">
                 <span aria-hidden="true" className="h-px w-6 bg-brand-400/70" />
                 {eyebrow}
               </p>
-            </Reveal>
+            </Apparition>
           ) : null}
 
-          <Reveal y={16} delay={0.05}>
+          <Apparition y={16} delay={0.05}>
             <h1 className="mt-4 font-display text-[clamp(2rem,1.3rem+3vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-navy-900">
               {title}
             </h1>
-          </Reveal>
+          </Apparition>
 
           {lead ? (
-            <Reveal y={16} delay={0.11}>
+            <Apparition y={16} delay={0.11}>
               <div className="mt-6 text-[1.05rem] leading-relaxed text-ink-soft md:text-[1.15rem]">
                 {lead}
               </div>
-            </Reveal>
+            </Apparition>
           ) : null}
         </div>
 
         {children ? (
-          <Reveal y={16} delay={0.16}>
+          <Apparition y={16} delay={0.16}>
             <div className="mt-9">{children}</div>
-          </Reveal>
+          </Apparition>
         ) : null}
       </Container>
     </section>
