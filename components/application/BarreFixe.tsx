@@ -12,7 +12,17 @@ import { LienBoutique } from '@/components/ui/LienBoutique';
  * le visiteur ne voit jamais deux boutons de téléchargement à la fois. Sans
  * JavaScript, elle reste cachée et le bouton du haut suffit.
  */
-export function BarreFixe({ boutique, repere }: { boutique: 'ios' | 'android'; repere: string }) {
+export function BarreFixe({
+  boutique,
+  repere,
+  libelle = 'Télécharger l’application gratuite',
+  ariaLabel,
+}: {
+  boutique: 'ios' | 'android';
+  repere: string;
+  libelle?: string;
+  ariaLabel?: string;
+}) {
   const barre = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -38,11 +48,11 @@ export function BarreFixe({ boutique, repere }: { boutique: 'ios' | 'android'; r
     >
       <LienBoutique
         boutique={boutique}
-        ariaLabel={`Télécharger l’application ${siteConfig.name} sur ${nom}`}
+        ariaLabel={ariaLabel ?? `Télécharger l’application ${siteConfig.name} sur ${nom}`}
         className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl bg-[image:var(--gradient-brand)] font-display text-[1.05rem] font-bold text-white"
       >
         <Glyphe className="h-6 w-6 shrink-0" />
-        Télécharger l’application gratuite
+        {libelle}
       </LienBoutique>
     </div>
   );

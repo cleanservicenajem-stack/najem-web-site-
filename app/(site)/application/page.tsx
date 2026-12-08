@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { headers } from 'next/headers';
 import { Bell, CalendarClock, CreditCard, MessageSquareText, Smartphone } from 'lucide-react';
 import { appFaqItems } from '@/config/faq';
@@ -11,7 +10,8 @@ import { detecterSysteme } from '@/components/application/Telechargement';
 import { HeroApplication, ID_BOUTON_PRINCIPAL } from '@/components/application/HeroApplication';
 import { BarreFixe } from '@/components/application/BarreFixe';
 import { EtapesApplication } from '@/components/application/EtapesApplication';
-import { SimulateurPrix } from '@/components/application/SimulateurPrix';
+import { textesTelechargement } from '@/content/application-telechargement';
+import { SectionPrix } from '@/components/application/SectionPrix';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { FaqSection } from '@/components/home/FaqSection';
 import { FinalCta } from '@/components/home/FinalCta';
@@ -82,13 +82,8 @@ const platforms = [
   },
 ];
 
-/** Points forts repris du texte de l'application (CLAUDE.md, section 5). */
-const atouts = [
-  'Produits et matériel inclus',
-  'Prestataires sélectionnés et vérifiés',
-  'Facture dans l’application',
-  'Modifiable gratuitement jusqu’à 24 h avant',
-];
+
+const textes = textesTelechargement.fr;
 
 export default async function ApplicationPage() {
   const [{ description }, grille, entetes, whatsapp] = await Promise.all([
@@ -137,43 +132,17 @@ export default async function ApplicationPage() {
         systeme={systeme}
         prixMin={prixMin}
         prixCles={prixCles}
-        atouts={atouts}
         whatsapp={whatsapp}
+        textes={textes.hero}
       />
 
       {/* Le visiteur voit le résultat et son prix avant de télécharger. */}
-      <section className="bg-brand-50 py-14 dark:bg-paper md:py-20" aria-labelledby="prix-menage">
-        <Container>
-          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
-            <div>
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-brand-600">
-                Prix fixes
-              </p>
-              <h2
-                id="prix-menage"
-                className="mt-3 font-display text-[1.7rem] font-bold leading-tight text-navy-900 md:text-[2.2rem]"
-              >
-                Voir le prix de mon ménage
-              </h2>
-              <p className="mt-3 text-[1rem] leading-relaxed text-ink-soft">
-                Choisissez votre logement : le prix est fixe et connu avant de réserver.
-              </p>
-              <Image
-                src="/images/interventions/salon-apres-menage-studio-casablanca.jpg"
-                alt="Salon lumineux d’un studio à Casablanca après un ménage Najem : canapé, coussins et table basse rangés"
-                width={1080}
-                height={1350}
-                sizes="(max-width: 1024px) 92vw, 420px"
-                className="mt-6 aspect-[4/3] w-full rounded-3xl object-cover shadow-[var(--shadow-soft)] lg:aspect-[4/5]"
-              />
-              <p className="mt-2 text-[0.8rem] text-ink-soft">
-                Un studio à Casablanca après le passage de l’équipe Najem.
-              </p>
-            </div>
-            <SimulateurPrix logements={logements} boutique={boutique} />
-          </div>
-        </Container>
-      </section>
+      <SectionPrix
+        logements={logements}
+        boutique={boutique}
+        textes={textes.prix}
+        textesSimulateur={textes.simulateur}
+      />
 
       {/* Réponse directe — bloc facilement extractible, affiché sans animation (pas de vide au défilement). */}
       <section className="border-b border-[var(--border)] bg-surface py-16 md:py-20" aria-labelledby="a-quoi-sert">
@@ -287,7 +256,7 @@ export default async function ApplicationPage() {
         </Container>
       </section>
 
-      <EtapesApplication />
+      <EtapesApplication textes={textes.etapes} />
 
       <FaqSection
         id="faq-application"

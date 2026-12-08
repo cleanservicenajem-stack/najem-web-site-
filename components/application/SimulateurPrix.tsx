@@ -18,12 +18,32 @@ export type LogementPrix = {
  * ses prix avant de télécharger. Les montants viennent de la grille de
  * /tarifs, passée par la page : rien n'est écrit ici.
  */
+export type TextesSimulateur = {
+  typeLogement: string;
+  prixFixe: string;
+  abonnementTitre: string;
+  abonnementDetail: string;
+  note: string;
+  bouton: string;
+};
+
+const textesFrancais: TextesSimulateur = {
+  typeLogement: 'Type de logement',
+  prixFixe: 'prix fixe, connu avant de réserver',
+  abonnementTitre: 'Abonnement 4 passages',
+  abonnementDetail: 'par mois, sans engagement de durée',
+  note: 'Produits et matériel inclus. Le prix exact, options comprises, s’affiche dans l’application avant de réserver.',
+  bouton: 'Réserver dans l’application',
+};
+
 export function SimulateurPrix({
   logements,
   boutique,
+  textes = textesFrancais,
 }: {
   logements: LogementPrix[];
   boutique: 'ios' | 'android';
+  textes?: TextesSimulateur;
 }) {
   const [choisi, setChoisi] = useState(logements[0]?.id ?? '');
   const logement = logements.find((item) => item.id === choisi) ?? logements[0];
@@ -33,7 +53,7 @@ export function SimulateurPrix({
 
   return (
     <div className="rounded-[1.75rem] border border-brand-100 bg-surface p-4 shadow-[0_30px_70px_-40px_rgba(4,68,138,0.55)] md:p-6">
-      <div role="tablist" aria-label="Type de logement" className="grid grid-cols-2 gap-2">
+      <div role="tablist" aria-label={textes.typeLogement} className="grid grid-cols-2 gap-2">
         {logements.map((item) => {
           const actif = item.id === logement.id;
           return (
@@ -78,7 +98,7 @@ export function SimulateurPrix({
               {premiere.prix}
             </p>
             <p className="relative mt-2 text-[0.9rem] text-white/85">
-              {logement.titre} · prix fixe, connu avant de réserver
+              {logement.titre} · {textes.prixFixe}
             </p>
           </div>
         ) : null}
@@ -101,9 +121,9 @@ export function SimulateurPrix({
           <div className="mt-1 flex items-center justify-between gap-4 rounded-2xl bg-brand-50 px-4 py-3.5 dark:bg-paper-deep">
             <span>
               <span className="block font-display text-[1rem] font-semibold text-navy-800">
-                Abonnement 4 passages
+                {textes.abonnementTitre}
               </span>
-              <span className="text-[0.85rem] text-ink-soft">par mois, sans engagement de durée</span>
+              <span className="text-[0.85rem] text-ink-soft">{textes.abonnementDetail}</span>
             </span>
             <span className="shrink-0 font-display text-[1.4rem] font-extrabold text-brand-600">
               {logement.abonnement.prix}
@@ -114,15 +134,14 @@ export function SimulateurPrix({
 
       <p className="mt-4 flex items-start gap-2 text-[0.85rem] text-ink-soft">
         <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
-        Produits et matériel inclus. Le prix exact, options comprises, s’affiche dans l’application avant de
-        réserver.
+        {textes.note}
       </p>
 
       <LienBoutique
         boutique={boutique}
         className="mt-4 flex h-14 w-full items-center justify-center rounded-2xl bg-night px-4 text-center font-display text-[1.02rem] font-bold text-white"
       >
-        Réserver dans l’application
+        {textes.bouton}
       </LienBoutique>
     </div>
   );

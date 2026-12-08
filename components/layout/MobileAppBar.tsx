@@ -40,8 +40,8 @@ export function MobileAppBar({ langue = 'fr' }: { langue?: Langue }) {
     writeSessionFlag(DISMISS_KEY);
   };
 
-  // La page /application française a sa propre barre de téléchargement.
-  const onAppPage = langue === 'fr' && pathname === cheminEn(langue, '/application');
+  // La page Application a sa propre barre de téléchargement.
+  const onAppPage = pathname === cheminEn(langue, '/application');
   const show = visible && !dismissed && !onAppPage;
 
   // Les liens passent par /reserver/… : la visite de ces pages compte le clic.
