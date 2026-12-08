@@ -14,6 +14,7 @@ import { formaterDh, getGrilleTarifaire } from '@/lib/tarifs';
 import { fourchette } from '@/lib/landing';
 import { cn } from '@/lib/utils';
 import { LienBoutique } from '@/components/ui/LienBoutique';
+import { SimulateurPrix } from '@/components/application/SimulateurPrix';
 
 /**
  * Page d'arrivée des publicités (TikTok, Facebook, Instagram, Google), ajoutée
@@ -86,7 +87,17 @@ const etapes = ['Téléchargez l’application', 'Choisissez votre ménage et vo
 export default async function ReserverPage() {
   const agent = (await headers()).get('user-agent') ?? '';
   const systeme = detecterSysteme(agent);
-  const prix = fourchette(await getGrilleTarifaire());
+  const grille = await getGrilleTarifaire();
+  const prix = fourchette(grille);
+  const logements = grille.map((categorie) => ({
+    id: categorie.id,
+    titre: categorie.titre,
+    precision: categorie.precision,
+    formules: categorie.formules.map(({ nom, prix: tarif, duree }) => ({ nom, prix: tarif, duree })),
+    abonnement: categorie.abonnement
+      ? { prix: categorie.abonnement.prix, contenu: categorie.abonnement.contenu }
+      : null,
+  }));
   const whatsapp = await whatsappHref('Bonjour, j’ai une question sur Najem Clean Service.');
 
   // Le bouton du téléphone du visiteur passe en premier ; l'autre reste proposé.
@@ -103,7 +114,7 @@ export default async function ReserverPage() {
         <section className="mt-10 text-center" aria-labelledby="reserver-titre">
           <h1
             id="reserver-titre"
-            className="font-display text-[clamp(1.9rem,1.4rem+2.4vw,2.6rem)] font-extrabold leading-[1.1]"
+            className="font-display text-[clamp(1.9rem,1.4rem+2.4vw,2.6rem)] font-extrabold leading-[1.1] text-white"
           >
             Votre ménage à Casablanca, réservé en 3 clics
           </h1>
@@ -138,8 +149,17 @@ export default async function ReserverPage() {
           ))}
         </ul>
 
+        <section className="mt-10" aria-labelledby="reserver-prix">
+          <h2 id="reserver-prix" className="text-center font-display text-[1.25rem] font-bold text-white">
+            Voir le prix de mon ménage
+          </h2>
+          <div className="mt-4 text-ink">
+            <SimulateurPrix logements={logements} boutique={premier} />
+          </div>
+        </section>
+
         <section className="mt-10" aria-labelledby="reserver-etapes">
-          <h2 id="reserver-etapes" className="text-center font-display text-[1.25rem] font-bold">
+          <h2 id="reserver-etapes" className="text-center font-display text-[1.25rem] font-bold text-white">
             Comment ça marche
           </h2>
           <ol className="mt-4 space-y-2.5">

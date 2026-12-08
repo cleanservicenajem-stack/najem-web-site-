@@ -15,6 +15,7 @@ import { Container } from '@/components/ui/Container';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
 import { AppleGlyph, GooglePlayGlyph, StoreButtons } from '@/components/ui/StoreButtons';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { LienBoutique } from '@/components/ui/LienBoutique';
 import { FaqSection } from '@/components/home/FaqSection';
 import { FinalCta } from '@/components/home/FinalCta';
 import { Reveal } from '@/components/animations/Reveal';
@@ -107,13 +108,13 @@ export default async function ApplicationTraduite({ params }: Props) {
       icon: AppleGlyph,
       label: t.plateformes.ios.nom,
       detail: t.plateformes.ios.detail,
-      href: siteConfig.apps.ios.url,
+      boutique: 'ios' as const,
     },
     {
       icon: GooglePlayGlyph,
       label: t.plateformes.android.nom,
       detail: t.plateformes.android.detail,
-      href: siteConfig.apps.android.url,
+      boutique: 'android' as const,
     },
   ];
 
@@ -136,6 +137,7 @@ export default async function ApplicationTraduite({ params }: Props) {
         lead={t.hero.introduction}
         crumbs={crumbs}
         libelleFil={t.fil.libelle}
+        immediat
       >
         <StoreButtons textes={commun.boutiques} />
       </PageHero>
@@ -165,11 +167,9 @@ export default async function ApplicationTraduite({ params }: Props) {
 
               <Stagger className="mt-9 grid gap-4 sm:grid-cols-2" stagger={0.07}>
                 {plateformes.map((platform) => (
-                  <StaggerItem key={platform.href}>
-                    <a
-                      href={platform.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  <StaggerItem key={platform.boutique}>
+                    <LienBoutique
+                      boutique={platform.boutique}
                       className="group flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-paper/60 p-5 transition-all duration-400 hover:-translate-y-0.5 hover:border-brand-line-strong hover:bg-surface"
                     >
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-brand-600 shadow-[var(--shadow-soft)]">
@@ -181,7 +181,7 @@ export default async function ApplicationTraduite({ params }: Props) {
                         </span>
                         <span className="text-[0.875rem] text-ink-soft">{platform.detail}</span>
                       </span>
-                    </a>
+                    </LienBoutique>
                   </StaggerItem>
                 ))}
               </Stagger>
@@ -233,7 +233,7 @@ export default async function ApplicationTraduite({ params }: Props) {
               <div className="relative flex items-end justify-center">
                 <div className="hidden translate-y-8 -rotate-6 opacity-95 sm:block rtl:rotate-6">
                   <PhoneFrame
-                    src="/images/app/ecran-2026-10-2.png"
+                    src="/images/app/ecran-2026-10-1.png"
                     alt={t.ecrans.reservation}
                     width={196}
                     sizes="196px"

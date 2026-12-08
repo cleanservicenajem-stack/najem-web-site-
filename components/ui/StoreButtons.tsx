@@ -1,6 +1,7 @@
 import { mentionOuverture, reservationsOuvertes } from '@/config/ouverture';
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
+import { LienBoutique } from '@/components/ui/LienBoutique';
 
 export function AppleGlyph({ className }: { className?: string }) {
   return (
@@ -60,22 +61,19 @@ const labels = {
 } as const;
 
 export function StoreButton({ store, tone = 'dark', className, textes }: StoreButtonProps) {
-  const app = store === 'ios' ? siteConfig.apps.ios : siteConfig.apps.android;
   const traduit = textes?.[store];
   const label = traduit
     ? { top: traduit.haut, bottom: traduit.bas, aria: traduit.aria }
     : labels[store];
   const ariaLabel = textes
-    ? `${label.aria} — ${siteConfig.name} (${textes.nouvelleFenetre})`
-    : `${label.aria} — application ${siteConfig.name} (nouvelle fenêtre)`;
+    ? `${label.aria} — ${siteConfig.name}`
+    : `${label.aria} — application ${siteConfig.name}`;
 
   return (
-    <a
-      href={app.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-store={store}
-      aria-label={ariaLabel}
+    // Le lien passe par /reserver/… : la visite de cette page compte le clic.
+    <LienBoutique
+      boutique={store}
+      ariaLabel={ariaLabel}
       className={cn(
         'group inline-flex h-[3.25rem] items-center gap-3 rounded-xl px-4 transition-all duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-0.5',
         // Le badge se pose toujours en contraste de son fond : pastille sombre
@@ -104,7 +102,7 @@ export function StoreButton({ store, tone = 'dark', className, textes }: StoreBu
           {label.bottom}
         </span>
       </span>
-    </a>
+    </LienBoutique>
   );
 }
 

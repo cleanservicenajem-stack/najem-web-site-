@@ -390,3 +390,14 @@
 :lang(ar) :is(h1, h2, h3, h4) {
   line-height: 1.35;
 }
+
+/*
+ * Boutons des boutiques : celui du téléphone du visiteur passe en premier.
+ * `data-systeme` est posé par `SystemeTelephone` ; les boutons sont dans des
+ * conteneurs flex (StoreButtons).
+ */
+html[data-systeme='android'] a[data-store='android'] {
+  order: -1;
+  /* `order` ne doit pas être animé par `transition-all` : le bouton change de place d'un coup. */
+  transition-property: translate, background-color, border-color, color, box-shadow;
+}

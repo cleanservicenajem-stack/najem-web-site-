@@ -2,6 +2,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { MobileAppBar } from '@/components/layout/MobileAppBar';
+import { SystemeTelephone } from '@/components/layout/SystemeTelephone';
 import { CursorHalo } from '@/components/animations/CursorHalo';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { organizationSchema, websiteSchema } from '@/lib/schema';
@@ -33,6 +34,7 @@ export async function SiteChrome({
       </main>
       <Footer langue={langue} />
       <MobileAppBar langue={langue} />
+      <SystemeTelephone />
       <StructuredData id="site-schema" data={[organisation, websiteSchema()]} />
     </>
   );

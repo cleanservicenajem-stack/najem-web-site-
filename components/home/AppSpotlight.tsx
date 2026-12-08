@@ -129,10 +129,10 @@ export function AppSpotlight({ textes, boutiques }: AppSpotlightProps) {
 
                 <FloatingPhone amplitude={8} duration={9} className="-ms-8 sm:-ms-10">
                   <PhoneFrame
-                    src="/images/app/ecran-2026-10-2.png"
+                    src="/images/app/ecran-2026-10-1.png"
                     alt={
                       textes?.ecrans.reservation ??
-                      'Écran de réservation de l’application Najem Clean Service : choix de la prestation'
+                      'Écran d’accueil de l’application Najem Clean Service : réserver un ménage'
                     }
                     width={252}
                     sizes="(max-width: 640px) 60vw, 252px"

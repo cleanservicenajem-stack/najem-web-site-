@@ -230,7 +230,8 @@ export default async function ApplicationPage() {
         </Container>
       </section>
 
-      <section className="bg-paper py-20 md:py-28" aria-labelledby="fonctionnalites-titre">
+      {/* Fonctionnalités et premiers pas : masqués sur téléphone, où ils répètent le haut de page. */}
+      <section className="hidden bg-paper py-20 md:block md:py-28" aria-labelledby="fonctionnalites-titre">
         <Container>
           <div className="grid items-start gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
             <div>
@@ -272,8 +273,8 @@ export default async function ApplicationPage() {
               <div className="relative flex items-end justify-center">
                 <div className="hidden translate-y-8 -rotate-6 opacity-95 sm:block">
                   <PhoneFrame
-                    src="/images/app/ecran-2026-10-2.png"
-                    alt="Écran de réservation de l’application Najem Clean Service : choix de la prestation"
+                    src="/images/app/ecran-2026-10-1.png"
+                    alt="Écran d’accueil de l’application Najem Clean Service : réserver un ménage"
                     width={196}
                     sizes="196px"
                   />
@@ -292,7 +293,7 @@ export default async function ApplicationPage() {
         </Container>
       </section>
 
-      <section className="bg-surface py-20 md:py-24" aria-labelledby="demarrer-titre">
+      <section className="hidden bg-surface py-20 md:block md:py-24" aria-labelledby="demarrer-titre">
         <Container>
           <SectionHeading
             id="demarrer-titre"

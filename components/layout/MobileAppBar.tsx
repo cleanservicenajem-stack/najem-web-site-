@@ -40,11 +40,17 @@ export function MobileAppBar({ langue = 'fr' }: { langue?: Langue }) {
     writeSessionFlag(DISMISS_KEY);
   };
 
-  const onAppPage = pathname === cheminEn(langue, '/application');
+  // La page /application française a sa propre barre de téléchargement.
+  const onAppPage = langue === 'fr' && pathname === cheminEn(langue, '/application');
   const show = visible && !dismissed && !onAppPage;
 
-  const primary = platform === 'android' ? siteConfig.apps.android : siteConfig.apps.ios;
-  const secondary = platform === 'android' ? siteConfig.apps.ios : siteConfig.apps.android;
+  // Les liens passent par /reserver/… : la visite de ces pages compte le clic.
+  const passages = {
+    android: { ...siteConfig.apps.android, url: '/reserver/google-play' },
+    ios: { ...siteConfig.apps.ios, url: '/reserver/app-store' },
+  };
+  const primary = platform === 'ios' ? passages.ios : passages.android;
+  const secondary = platform === 'ios' ? passages.android : passages.ios;
   // Verbe court : la barre doit rester lisible dès 320px de large.
   const primaryLabel = platform === 'android' ? t.installer : t.obtenir;
 
@@ -66,8 +72,6 @@ export function MobileAppBar({ langue = 'fr' }: { langue?: Langue }) {
               </p>
               <a
                 href={secondary.url}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="text-[0.7rem] text-ink-soft underline decoration-hairline underline-offset-2"
               >
                 {t.aussiSur} {secondary.label}
@@ -76,8 +80,6 @@ export function MobileAppBar({ langue = 'fr' }: { langue?: Langue }) {
 
             <a
               href={primary.url}
-              target="_blank"
-              rel="noopener noreferrer"
               aria-label={t.telechargerSur(primary.label)}
               className="shrink-0 rounded-xl bg-[image:var(--gradient-brand)] px-3.5 py-2 text-[0.8rem] font-semibold text-white"
             >
