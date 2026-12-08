@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { PageHero } from '@/components/layout/PageHero';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -109,17 +108,6 @@ export default function NosInterventionsPage() {
                       className="aspect-[4/5] h-auto w-full object-cover"
                       priority={index < 2}
                     />
-                    <figcaption className="flex items-center justify-between gap-3 px-5 py-4 text-[0.925rem]">
-                      <span className="font-medium text-ink">{photo.legende}</span>
-                      {photo.lien ? (
-                        <Link
-                          href={photo.lien.href}
-                          className="shrink-0 text-[0.85rem] font-semibold text-brand-600 hover:underline"
-                        >
-                          {photo.lien.label}
-                        </Link>
-                      ) : null}
-                    </figcaption>
                   </figure>
                 </Reveal>
               </li>
