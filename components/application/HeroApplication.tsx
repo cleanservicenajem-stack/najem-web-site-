@@ -14,13 +14,14 @@ import type { PrixCle, Systeme } from '@/components/application/Telechargement';
  * texte blanc, un seul bouton de téléchargement et un téléphone montrant un
  * écran réel de l'application.
  *
- * L'écran affiché vient de `/public/images/app/`. Pour le remplacer par une
- * capture plus récente, il suffit de changer `CAPTURE` : aucun écran n'est
- * dessiné ou reconstitué ici.
+ * L'écran affiché est une capture réelle du compte client (iPhone, 08/12/2026),
+ * dont seule la barre d'état (heure, réseau, batterie) a été recouverte. Pour
+ * en changer, il suffit de modifier `CAPTURE` : aucun écran n'est dessiné ou
+ * reconstitué ici.
  */
 const CAPTURE = {
-  src: '/images/app/ecran-2026-10-1.png',
-  alt: 'Écran d’accueil de l’application Najem Clean Service : réserver un ménage',
+  src: '/images/app/ecran-2026-12-catalogue.jpg',
+  alt: 'Écran « Services » de l’application Najem Clean Service : ménage express appartement à 250 DH, bouton Réserver',
 };
 
 /** Repère du bouton principal : la barre fixe n'apparaît qu'une fois celui-ci hors de l'écran. */
