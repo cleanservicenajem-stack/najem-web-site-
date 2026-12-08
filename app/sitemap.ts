@@ -3,6 +3,7 @@ import { cheminEn, estTraduit, languesTraduites } from '@/config/i18n';
 import { enabledServices } from '@/config/services';
 import { absoluteUrl } from '@/config/site';
 import { publishedPosts } from '@/lib/blog';
+import { CHEMIN_INTERVENTIONS, photosInterventions } from '@/content/interventions';
 
 /**
  * Sitemap dynamique.
@@ -24,6 +25,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { chemin: '/femme-de-menage-casablanca', changeFrequency: 'monthly', priority: 0.9 },
     { chemin: '/nettoyage-canape-tapis-casablanca', changeFrequency: 'monthly', priority: 0.8 },
     { chemin: '/shooting-photo-immobilier-casablanca', changeFrequency: 'monthly', priority: 0.8 },
+    {
+      chemin: CHEMIN_INTERVENTIONS,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      // Plan d'images : aide Google Images à trouver les photos de la page.
+      images: photosInterventions.map((photo) => absoluteUrl(photo.src)),
+    },
     { chemin: '/devis-pro', changeFrequency: 'yearly', priority: 0.6 },
     { chemin: '/application', changeFrequency: 'monthly', priority: 0.9 },
     { chemin: '/a-propos', changeFrequency: 'yearly', priority: 0.6 },

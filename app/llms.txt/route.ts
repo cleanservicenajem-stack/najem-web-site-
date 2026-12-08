@@ -68,6 +68,7 @@ export async function GET() {
 
 ${services}
 - [Shooting photo immobilier](${absoluteUrl(CHEMIN_SHOOTING)}) : ${shooting}.
+- [Nos interventions](${absoluteUrl('/nos-interventions')}) : photos de vraies interventions de l’équipe à Casablanca (salons, cuisines, tapis, location courte durée), sans visage, avec l’accord des clients.
 
 ## Pages principales
 

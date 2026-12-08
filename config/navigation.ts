@@ -43,6 +43,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     items: [
       { label: 'Accueil', href: '/' },
       { label: 'Services', href: '/services' },
+      { label: 'Nos interventions', href: '/nos-interventions' },
       { label: 'Tarifs', href: '/tarifs' },
       { label: 'Application', href: '/application' },
       { label: 'À propos', href: '/a-propos' },
