@@ -401,3 +401,20 @@ html[data-systeme='android'] a[data-store='android'] {
   /* `order` ne doit pas être animé par `transition-all` : le bouton change de place d'un coup. */
   transition-property: translate, background-color, border-color, color, box-shadow;
 }
+
+/*
+ * Simulateur de prix : le bloc du prix glisse légèrement à chaque changement
+ * de logement. Seul un déplacement est animé (jamais l'opacité) : le prix
+ * reste lisible même si l'animation ne se joue pas.
+ */
+@keyframes prix-apparition {
+  from {
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prix-apparition {
+    animation: prix-apparition 0.35s var(--ease-out-soft, ease-out);
+  }
+}

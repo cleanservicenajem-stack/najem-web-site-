@@ -3,16 +3,14 @@ import Image from 'next/image';
 import { headers } from 'next/headers';
 import { Bell, CalendarClock, CreditCard, MessageSquareText, Smartphone } from 'lucide-react';
 import { appFaqItems } from '@/config/faq';
-import { PageHero } from '@/components/layout/PageHero';
 import { Container } from '@/components/ui/Container';
 import { PhoneFrame } from '@/components/ui/PhoneFrame';
 import { AppleGlyph, GooglePlayGlyph } from '@/components/ui/StoreButtons';
 import { LienBoutique } from '@/components/ui/LienBoutique';
-import {
-  BarreTelechargement,
-  BlocTelechargement,
-  detecterSysteme,
-} from '@/components/application/Telechargement';
+import { detecterSysteme } from '@/components/application/Telechargement';
+import { HeroApplication, ID_BOUTON_PRINCIPAL } from '@/components/application/HeroApplication';
+import { BarreFixe } from '@/components/application/BarreFixe';
+import { EtapesApplication } from '@/components/application/EtapesApplication';
 import { SimulateurPrix } from '@/components/application/SimulateurPrix';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { FaqSection } from '@/components/home/FaqSection';
@@ -134,30 +132,26 @@ export default async function ApplicationPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Application Najem Clean Service"
-        title="Votre ménage à Casablanca, réservé en 3 clics"
-        lead="Choisissez votre ménage, votre créneau, et l’équipe Najem vient chez vous. Tout se réserve dans l’application, sur Android et iPhone."
+      <HeroApplication
         crumbs={crumbs}
-        immediat
-      >
-        <BlocTelechargement
-          systeme={systeme}
-          prixMin={prixMin}
-          prixCles={prixCles}
-          atouts={atouts}
-          whatsapp={whatsapp}
-        />
-      </PageHero>
+        systeme={systeme}
+        prixMin={prixMin}
+        prixCles={prixCles}
+        atouts={atouts}
+        whatsapp={whatsapp}
+      />
 
       {/* Le visiteur voit le résultat et son prix avant de télécharger. */}
-      <section className="border-b border-[var(--border)] bg-paper py-14 md:py-20" aria-labelledby="prix-menage">
+      <section className="bg-brand-50 py-14 dark:bg-paper md:py-20" aria-labelledby="prix-menage">
         <Container>
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
             <div>
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-brand-600">
+                Prix fixes
+              </p>
               <h2
                 id="prix-menage"
-                className="font-display text-[1.6rem] font-bold leading-tight text-navy-900 md:text-[2rem]"
+                className="mt-3 font-display text-[1.7rem] font-bold leading-tight text-navy-900 md:text-[2.2rem]"
               >
                 Voir le prix de mon ménage
               </h2>
@@ -181,21 +175,21 @@ export default async function ApplicationPage() {
         </Container>
       </section>
 
-      {/* Réponse directe — bloc facilement extractible */}
+      {/* Réponse directe — bloc facilement extractible, affiché sans animation (pas de vide au défilement). */}
       <section className="border-b border-[var(--border)] bg-surface py-16 md:py-20" aria-labelledby="a-quoi-sert">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <Reveal>
+            <div>
               <h2
                 id="a-quoi-sert"
                 className="font-display text-[1.6rem] font-bold leading-tight text-navy-900 md:text-[2rem]"
               >
                 À quoi sert l’application&nbsp;?
               </h2>
-            </Reveal>
+            </div>
 
             <div>
-              <Reveal delay={0.08}>
+              <div>
                 <p className="text-[1.05rem] leading-relaxed text-ink md:text-[1.12rem]">
                   L’application Najem Clean Service permet de réserver un service de nettoyage à
                   domicile en quelques étapes, puis de suivre la demande jusqu’à l’intervention.
@@ -203,11 +197,11 @@ export default async function ApplicationPage() {
                   réservations. Elle est disponible sur iPhone via l’App Store et sur Android via
                   Google Play.
                 </p>
-              </Reveal>
+              </div>
 
-              <Stagger className="mt-9 grid gap-4 sm:grid-cols-2" stagger={0.07}>
+              <div className="mt-9 grid gap-4 sm:grid-cols-2">
                 {platforms.map((platform) => (
-                  <StaggerItem key={platform.label}>
+                  <div key={platform.label}>
                     <LienBoutique
                       boutique={platform.boutique}
                       className="group flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-paper/60 p-5 transition-all duration-400 hover:-translate-y-0.5 hover:border-brand-line-strong hover:bg-surface"
@@ -222,9 +216,9 @@ export default async function ApplicationPage() {
                         <span className="text-[0.875rem] text-ink-soft">{platform.detail}</span>
                       </span>
                     </LienBoutique>
-                  </StaggerItem>
+                  </div>
                 ))}
-              </Stagger>
+              </div>
             </div>
           </div>
         </Container>
@@ -293,52 +287,7 @@ export default async function ApplicationPage() {
         </Container>
       </section>
 
-      <section className="hidden bg-surface py-20 md:block md:py-24" aria-labelledby="demarrer-titre">
-        <Container>
-          <SectionHeading
-            id="demarrer-titre"
-            eyebrow="Premiers pas"
-            title="Démarrer prend moins de cinq minutes."
-            lead="Le compte se crée directement dans l’application. Aucune démarche préalable n’est nécessaire sur ce site."
-          />
-
-          <Stagger className="mt-12 grid gap-6 md:grid-cols-3" stagger={0.08}>
-            {[
-              {
-                step: '01',
-                title: 'Installer l’application',
-                text: 'Depuis l’App Store sur iPhone, ou Google Play sur Android.',
-              },
-              {
-                step: '02',
-                title: 'Créer votre compte',
-                text: 'Les informations demandées servent à organiser l’intervention.',
-              },
-              {
-                step: '03',
-                title: 'Réserver un service',
-                text: 'Choisissez la prestation et le créneau, puis validez la demande.',
-              },
-            ].map((item) => (
-              <StaggerItem key={item.step}>
-                <div className="h-full rounded-3xl border border-[var(--border)] bg-paper/60 p-7">
-                  <p className="font-display text-[0.75rem] font-bold tracking-[0.18em] text-brand-600">
-                    {item.step}
-                  </p>
-                  <h3 className="mt-3 font-display text-[1.05rem] font-semibold text-navy-800">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-[0.925rem] leading-relaxed text-ink-soft">{item.text}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-
-          <Reveal className="mt-12">
-            <BlocTelechargement systeme={systeme} prixMin={null} atouts={[]} />
-          </Reveal>
-        </Container>
-      </section>
+      <EtapesApplication />
 
       <FaqSection
         id="faq-application"
@@ -353,7 +302,7 @@ export default async function ApplicationPage() {
 
       {/* Place laissée sous le pied de page pour la barre fixe du téléphone. */}
       <div aria-hidden="true" className="h-24 md:hidden" />
-      <BarreTelechargement systeme={systeme} />
+      <BarreFixe boutique={boutique} repere={ID_BOUTON_PRINCIPAL} />
 
       <StructuredData
         id="application-schema"
