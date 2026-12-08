@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react';
+import { Check, MessageCircle } from 'lucide-react';
 import { mentionOuverture, reservationsOuvertes } from '@/config/ouverture';
 import { siteConfig } from '@/config/site';
 import { AppleGlyph, GooglePlayGlyph } from '@/components/ui/StoreButtons';
@@ -63,15 +63,25 @@ function BoutonBoutique({
 const ordre = (systeme: Systeme): ['ios' | 'android', 'ios' | 'android'] =>
   systeme === 'ios' ? ['ios', 'android'] : ['android', 'ios'];
 
-/** Bloc principal : gros bouton du téléphone du visiteur, puis l'autre boutique. */
+export type PrixCle = { libelle: string; prix: string; suffixe?: string };
+
+/**
+ * Bloc principal : un seul gros bouton, celui du téléphone du visiteur.
+ * L'autre boutique reste accessible par un simple lien (sur ordinateur, les
+ * deux boutons sont proposés).
+ */
 export function BlocTelechargement({
   systeme,
   prixMin,
+  prixCles = [],
   atouts,
+  whatsapp = null,
 }: {
   systeme: Systeme;
   prixMin: string | null;
+  prixCles?: PrixCle[];
   atouts: string[];
+  whatsapp?: string | null;
 }) {
   const [premier, second] = ordre(systeme);
 
@@ -90,17 +100,61 @@ export function BlocTelechargement({
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <BoutonBoutique boutique={premier} principal />
-        <BoutonBoutique boutique={second} principal={systeme === 'autre'} />
+        {systeme === 'autre' ? <BoutonBoutique boutique={second} principal /> : null}
       </div>
 
-      <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-        {atouts.map((atout) => (
-          <li key={atout} className="flex items-center gap-2 text-[0.95rem] text-ink">
-            <Check className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
-            {atout}
-          </li>
-        ))}
-      </ul>
+      {systeme !== 'autre' ? (
+        <p className="mt-3 text-[0.9rem] text-ink-soft">
+          Gratuite. Aussi disponible sur{' '}
+          <LienBoutique boutique={second} className="font-semibold text-brand-600 underline underline-offset-4">
+            {boutons[second].bas}
+          </LienBoutique>
+          .
+        </p>
+      ) : null}
+
+      {prixCles.length > 0 ? (
+        <ul className="mt-6 grid grid-cols-3 gap-2">
+          {prixCles.map((item) => (
+            <li
+              key={item.libelle}
+              className="rounded-2xl border border-[var(--border)] bg-surface px-1.5 py-3 text-center shadow-[var(--shadow-soft)]"
+            >
+              <span className="block text-[0.68rem] font-semibold uppercase tracking-[0.04em] text-ink-soft">
+                {item.libelle}
+              </span>
+              <span className="mt-1 block text-[0.72rem] text-ink-soft">dès</span>
+              <span className="block whitespace-nowrap font-display text-[1.02rem] font-extrabold leading-tight text-navy-900">
+                {item.prix}
+              </span>
+              {item.suffixe ? <span className="block text-[0.72rem] text-ink-soft">{item.suffixe}</span> : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {atouts.length > 0 ? (
+        <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+          {atouts.map((atout) => (
+            <li key={atout} className="flex items-center gap-2 text-[0.95rem] text-ink">
+              <Check className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+              {atout}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {whatsapp ? (
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex h-12 items-center gap-2.5 rounded-2xl border border-[var(--border)] bg-surface px-5 text-[0.95rem] font-semibold text-navy-800"
+        >
+          <MessageCircle className="h-5 w-5 text-brand-600" aria-hidden="true" />
+          Une question ? Écrivez-nous sur WhatsApp
+        </a>
+      ) : null}
     </div>
   );
 }

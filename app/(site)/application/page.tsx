@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { headers } from 'next/headers';
 import { Bell, CalendarClock, CreditCard, MessageSquareText, Smartphone } from 'lucide-react';
 import { appFaqItems } from '@/config/faq';
@@ -12,6 +13,7 @@ import {
   BlocTelechargement,
   detecterSysteme,
 } from '@/components/application/Telechargement';
+import { SimulateurPrix } from '@/components/application/SimulateurPrix';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { FaqSection } from '@/components/home/FaqSection';
 import { FinalCta } from '@/components/home/FinalCta';
@@ -20,8 +22,8 @@ import { Stagger, StaggerItem } from '@/components/animations/Stagger';
 import { FloatingPhone } from '@/components/animations/FloatingPhone';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { createMetadata } from '@/lib/seo';
-import { getSeo } from '@/lib/content';
-import { formaterDh, getGrilleTarifaire } from '@/lib/tarifs';
+import { getSeo, whatsappHref } from '@/lib/content';
+import { formaterDh, getGrilleTarifaire, montant } from '@/lib/tarifs';
 import { fourchette } from '@/lib/landing';
 import {
   breadcrumbSchema,
@@ -86,31 +88,98 @@ const platforms = [
 const atouts = [
   'Produits et matériel inclus',
   'Prestataires sélectionnés et vérifiés',
-  'Réservation en quelques étapes',
+  'Facture dans l’application',
   'Modifiable gratuitement jusqu’à 24 h avant',
 ];
 
 export default async function ApplicationPage() {
-  const [{ description }, grille, entetes] = await Promise.all([
+  const [{ description }, grille, entetes, whatsapp] = await Promise.all([
     getSeo('application'),
     getGrilleTarifaire(),
     headers(),
+    whatsappHref('Bonjour, j’ai une question sur Najem Clean Service.'),
   ]);
   const systeme = detecterSysteme(entetes.get('user-agent') ?? '');
   const prix = fourchette(grille);
   const prixMin = prix ? formaterDh(prix.min) : null;
+  const boutique = systeme === 'ios' ? 'ios' : 'android';
+
+  // Prix les plus bas de la grille, par type de formule. Un prix illisible
+  // retire la case plutôt que d'afficher un chiffre faux.
+  const plusBas = (valeurs: (number | null)[]): string | null => {
+    const lisibles = valeurs.filter((valeur): valeur is number => valeur !== null);
+    return lisibles.length > 0 ? formaterDh(Math.min(...lisibles)) : null;
+  };
+  const prixDe = (nom: string) =>
+    plusBas(grille.flatMap((c) => c.formules.filter((f) => f.nom === nom).map((f) => montant(f.prix))));
+  const prixCles = [
+    { libelle: 'Express', prix: prixDe('Ménage express') },
+    { libelle: 'Complet', prix: prixDe('Ménage complet') },
+    {
+      libelle: 'Abonnement',
+      prix: plusBas(grille.map((c) => (c.abonnement ? montant(c.abonnement.prix) : null))),
+      suffixe: 'par mois',
+    },
+  ].filter((item): item is { libelle: string; prix: string; suffixe?: string } => item.prix !== null);
+
+  const logements = grille.map((categorie) => ({
+    id: categorie.id,
+    titre: categorie.titre,
+    precision: categorie.precision,
+    formules: categorie.formules.map(({ nom, prix: tarif, duree }) => ({ nom, prix: tarif, duree })),
+    abonnement: categorie.abonnement
+      ? { prix: categorie.abonnement.prix, contenu: categorie.abonnement.contenu }
+      : null,
+  }));
 
   return (
     <>
       <PageHero
-        eyebrow="iOS et Android"
-        title="L’application Najem Clean Service"
-        lead="Réservez votre ménage à Casablanca depuis votre téléphone. L’application est gratuite sur Google Play et l’App Store."
+        eyebrow="Application Najem Clean Service"
+        title="Votre ménage à Casablanca, réservé en 3 clics"
+        lead="Choisissez votre ménage, votre créneau, et l’équipe Najem vient chez vous. Tout se réserve dans l’application, sur Android et iPhone."
         crumbs={crumbs}
         immediat
       >
-        <BlocTelechargement systeme={systeme} prixMin={prixMin} atouts={atouts} />
+        <BlocTelechargement
+          systeme={systeme}
+          prixMin={prixMin}
+          prixCles={prixCles}
+          atouts={atouts}
+          whatsapp={whatsapp}
+        />
       </PageHero>
+
+      {/* Le visiteur voit le résultat et son prix avant de télécharger. */}
+      <section className="border-b border-[var(--border)] bg-paper py-14 md:py-20" aria-labelledby="prix-menage">
+        <Container>
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+            <div>
+              <h2
+                id="prix-menage"
+                className="font-display text-[1.6rem] font-bold leading-tight text-navy-900 md:text-[2rem]"
+              >
+                Voir le prix de mon ménage
+              </h2>
+              <p className="mt-3 text-[1rem] leading-relaxed text-ink-soft">
+                Choisissez votre logement : le prix est fixe et connu avant de réserver.
+              </p>
+              <Image
+                src="/images/interventions/salon-apres-menage-studio-casablanca.jpg"
+                alt="Salon lumineux d’un studio à Casablanca après un ménage Najem : canapé, coussins et table basse rangés"
+                width={1080}
+                height={1350}
+                sizes="(max-width: 1024px) 92vw, 420px"
+                className="mt-6 aspect-[4/3] w-full rounded-3xl object-cover shadow-[var(--shadow-soft)] lg:aspect-[4/5]"
+              />
+              <p className="mt-2 text-[0.8rem] text-ink-soft">
+                Un studio à Casablanca après le passage de l’équipe Najem.
+              </p>
+            </div>
+            <SimulateurPrix logements={logements} boutique={boutique} />
+          </div>
+        </Container>
+      </section>
 
       {/* Réponse directe — bloc facilement extractible */}
       <section className="border-b border-[var(--border)] bg-surface py-16 md:py-20" aria-labelledby="a-quoi-sert">
