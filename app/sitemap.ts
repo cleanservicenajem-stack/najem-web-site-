@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: photosInterventions.map((photo) => absoluteUrl(photo.src)),
     },
     { chemin: '/devis-pro', changeFrequency: 'yearly', priority: 0.6 },
+    { chemin: '/postuler', changeFrequency: 'monthly', priority: 0.5 },
     { chemin: '/application', changeFrequency: 'monthly', priority: 0.9 },
     { chemin: '/a-propos', changeFrequency: 'yearly', priority: 0.6 },
     { chemin: '/faq', changeFrequency: 'monthly', priority: 0.7 },

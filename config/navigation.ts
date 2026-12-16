@@ -56,6 +56,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: 'FAQ', href: '/faq' },
       { label: 'Contact', href: '/contact' },
       { label: 'Conciergeries et propriétaires multi-biens', href: '/devis-pro' },
+      { label: 'Recrutement : postuler', href: '/postuler' },
     ],
   },
   {

@@ -124,6 +124,7 @@ ${tarifs}
 
 ${services}
 - [Shooting photo immobilier](${absoluteUrl(CHEMIN_SHOOTING)}) : ${shooting}.
+- [Postuler](${absoluteUrl('/postuler')}) : recrutement pour le ménage chez des particuliers à Casablanca, plein temps 9h-18h en priorité, mi-temps 11h-15h, repos le dimanche, salaire au SMIG ; candidature par e-mail.
 - [Nos interventions](${absoluteUrl('/nos-interventions')}) : photos de vraies interventions de l’équipe à Casablanca (studio après le ménage, shampouinage de canapé), sans visage, avec l’accord des clients.
 
 ## Pages principales
