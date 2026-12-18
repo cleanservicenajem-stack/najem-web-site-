@@ -89,7 +89,7 @@ export const categoriesTarifs: CategorieTarif[] = [
         description:
           'Un ménage en profondeur pour les studios et les petits logements, pour un intérieur impeccable.',
         prix: '300 DH',
-        duree: '2 h',
+        duree: '2 h 30',
         options:
           'Repassage express (30 min) : +80 DH ; Repassage complet (1 h) : +150 DH ; Four et frigo très sales : +80 DH ; Terrasse ou balcon : +80 DH ; Heure supplémentaire : +150 DH ; Shampouineuse canapé ou tapis (1 élément) : +190 DH ; Lavage de linge : +80 DH',
       },
@@ -125,7 +125,7 @@ export const categoriesTarifs: CategorieTarif[] = [
         nom: 'Ménage complet',
         description: 'Un ménage en profondeur pour les appartements jusqu’à 3 chambres.',
         prix: '380 DH',
-        duree: '2 h 30',
+        duree: '3 h',
         options:
           'Repassage express (30 min) : +80 DH ; Repassage complet (1 h) : +150 DH ; Four et frigo très sales : +80 DH ; Petite terrasse (moins de 10 m²) : +80 DH ; Grande terrasse : +150 DH ; Heure supplémentaire : +150 DH ; Shampouineuse canapé ou tapis (1 élément) : +190 DH ; Lavage de linge : +150 DH',
       },
@@ -162,7 +162,7 @@ export const categoriesTarifs: CategorieTarif[] = [
         description:
           'Un ménage complet pour les grands appartements et les villas jusqu’à 5 chambres.',
         prix: '450 DH',
-        duree: '3 h',
+        duree: '3 h 30',
         options:
           'Repassage express (30 min) : +80 DH ; Repassage complet (1 h) : +150 DH ; Four et frigo très sales : +80 DH ; Petite terrasse (moins de 10 m²) : +80 DH ; Grande terrasse : +150 DH ; Heure supplémentaire : +150 DH ; Shampouineuse canapé ou tapis (1 élément) : +190 DH ; Lavage de linge : +200 DH',
       },
@@ -197,7 +197,7 @@ export const categoriesTarifs: CategorieTarif[] = [
         nom: 'Ménage complet',
         description: 'Un ménage en profondeur pour les très grandes propriétés.',
         prix: '600 DH',
-        duree: '4 h',
+        duree: '4 h 30',
         options:
           'Repassage express (30 min) : +80 DH ; Repassage complet (1 h) : +150 DH ; Four et frigo très sales : +80 DH ; Petite terrasse (moins de 10 m²) : +80 DH ; Grande terrasse : +150 DH ; Heure supplémentaire : +150 DH ; Shampouineuse canapé ou tapis (1 élément) : +190 DH ; Lavage de linge : +200 DH',
       },
@@ -207,7 +207,7 @@ export const categoriesTarifs: CategorieTarif[] = [
         description:
           'Notre formule la plus complète, pensée pour les grandes villas et les logements haut standing.',
         prix: '700 DH',
-        duree: '4 h 30',
+        duree: '7 h',
         options:
           'Repassage express (30 min) : +80 DH ; Repassage complet (1 h) : +150 DH ; Four et frigo très sales : +80 DH ; Petite terrasse (moins de 10 m²) : +80 DH ; Grande terrasse : +150 DH ; Heure supplémentaire : +150 DH ; Shampouineuse canapé ou tapis (1 élément) : +190 DH ; Lavage de linge : +200 DH',
       },

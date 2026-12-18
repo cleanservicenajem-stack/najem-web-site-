@@ -40,10 +40,10 @@ export const blogPosts: BlogPost[] = [
     description:
       'Combien coûte une femme de ménage à Casablanca en 2026 ? Prix selon la taille du logement, formules, abonnement et options : les tarifs Najem expliqués.',
     keyAnswer:
-      'À Casablanca, un ménage à domicile chez Najem Clean Service coûte à partir de 200 DH : c’est le prix d’un ménage express d’une heure dans un studio ou un petit appartement. Selon la taille du logement, comptez de 300 à 600 DH pour un ménage complet (de 2 h à 4 h) et 700 DH pour un ménage prestige de 4 h 30. L’abonnement mensuel démarre à 810 DH.',
+      'À Casablanca, un ménage à domicile chez Najem Clean Service coûte à partir de 200 DH : c’est le prix d’un ménage express d’une heure dans un studio ou un petit appartement. Selon la taille du logement, comptez de 300 à 600 DH pour un ménage complet (de 2 h 30 à 4 h 30) et 700 DH pour un ménage prestige de 7 h. L’abonnement mensuel démarre à 810 DH.',
     category: 'conseils-pratiques',
     datePublished: '2026-10-30',
-    dateModified: '2026-12-02',
+    dateModified: '2026-12-18',
     author: 'Najem Clean Service',
     readingMinutes: 4,
     cover: {
@@ -71,7 +71,7 @@ export const blogPosts: BlogPost[] = [
         type: 'ul',
         items: [
           'Ménage express : 200 DH pour 1 h.',
-          'Ménage complet : 300 DH pour 2 h.',
+          'Ménage complet : 300 DH pour 2 h 30.',
           'Abonnement mensuel : 810 DH pour 3 ménages express et 1 ménage complet (1 590 DH pour 8 passages).',
         ],
       },
@@ -80,7 +80,7 @@ export const blogPosts: BlogPost[] = [
         type: 'ul',
         items: [
           'Ménage express : 250 DH pour 1 h 15.',
-          'Ménage complet : 380 DH pour 2 h 30.',
+          'Ménage complet : 380 DH pour 3 h.',
           'Abonnement mensuel : 990 DH pour 3 ménages express et 1 ménage complet (1 990 DH pour 8 passages).',
         ],
       },
@@ -89,7 +89,7 @@ export const blogPosts: BlogPost[] = [
         type: 'ul',
         items: [
           'Ménage express : 300 DH pour 1 h 30.',
-          'Ménage complet : 450 DH pour 3 h.',
+          'Ménage complet : 450 DH pour 3 h 30.',
           'Abonnement mensuel : 1 190 DH pour 3 ménages express et 1 ménage complet (2 390 DH pour 8 passages).',
         ],
       },
@@ -98,8 +98,8 @@ export const blogPosts: BlogPost[] = [
         type: 'ul',
         items: [
           'Ménage express : 350 DH pour 2 h.',
-          'Ménage complet : 600 DH pour 4 h.',
-          'Ménage prestige : 700 DH pour 4 h 30.',
+          'Ménage complet : 600 DH pour 4 h 30.',
+          'Ménage prestige : 700 DH pour 7 h.',
           'Abonnement mensuel : 1 590 DH pour 3 ménages express et 1 ménage prestige.',
         ],
       },
@@ -174,7 +174,7 @@ export const blogPosts: BlogPost[] = [
     },
     category: 'entretien-maison',
     datePublished: '2026-11-26',
-    dateModified: '2026-12-03',
+    dateModified: '2026-12-18',
     author: 'Najem Clean Service',
     readingMinutes: 4,
     cover: {
@@ -261,7 +261,7 @@ export const blogPosts: BlogPost[] = [
       { type: 'h2', text: 'Confier le grand ménage à l’équipe Najem' },
       {
         type: 'p',
-        text: 'Dans l’application, le grand ménage correspond au ménage complet : de 300 DH pour un studio (2 h) à 600 DH au-delà de 5 chambres (4 h), et 700 DH pour le ménage prestige (4 h 30). Les produits et le matériel sont inclus. Les options utiles, comme le four et le frigo très sales, l’heure supplémentaire ou le shampouinage d’un canapé, s’ajoutent avec leur prix affiché avant de confirmer.',
+        text: 'Dans l’application, le grand ménage correspond au ménage complet : de 300 DH pour un studio (2 h 30) à 600 DH au-delà de 5 chambres (4 h 30), et 700 DH pour le ménage prestige (7 h). Les produits et le matériel sont inclus. Les options utiles, comme le four et le frigo très sales, l’heure supplémentaire ou le shampouinage d’un canapé, s’ajoutent avec leur prix affiché avant de confirmer.',
       },
       {
         type: 'p',
