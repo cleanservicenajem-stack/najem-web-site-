@@ -116,7 +116,7 @@ export const categoriesTarifs: CategorieTarif[] = [
         description:
           'Un coup de fraîcheur rapide et efficace pour les appartements jusqu’à 3 chambres.',
         prix: '250 DH',
-        duree: '1 h 15',
+        duree: '1 h 30',
         options:
           'Repassage express (30 min) : +80 DH ; Repassage complet (1 h) : +150 DH ; Four et frigo très sales : +80 DH ; Petite terrasse (moins de 10 m²) : +80 DH ; Grande terrasse : +150 DH ; Heure supplémentaire : +150 DH ; Shampouineuse canapé ou tapis (1 élément) : +190 DH ; Lavage de linge : +150 DH',
       },
@@ -151,8 +151,8 @@ export const categoriesTarifs: CategorieTarif[] = [
         nom: 'Ménage express',
         description:
           'Un ménage rapide et efficace pour les grands espaces, idéal entre deux réservations.',
-        prix: '300 DH',
-        duree: '1 h 30',
+        prix: '340 DH',
+        duree: '2 h',
         options:
           'Repassage express (30 min) : +80 DH ; Repassage complet (1 h) : +150 DH ; Four et frigo très sales : +80 DH ; Petite terrasse (moins de 10 m²) : +80 DH ; Grande terrasse : +150 DH ; Heure supplémentaire : +150 DH ; Shampouineuse canapé ou tapis (1 élément) : +190 DH ; Lavage de linge : +200 DH',
       },
@@ -187,7 +187,7 @@ export const categoriesTarifs: CategorieTarif[] = [
         id: 'tres-grand-express',
         nom: 'Ménage express',
         description: 'Un entretien rapide pour les très grandes propriétés.',
-        prix: '350 DH',
+        prix: '380 DH',
         duree: '2 h',
         options:
           'Repassage express (30 min) : +80 DH ; Repassage complet (1 h) : +150 DH ; Four et frigo très sales : +80 DH ; Petite terrasse (moins de 10 m²) : +80 DH ; Grande terrasse : +150 DH ; Heure supplémentaire : +150 DH ; Shampouineuse canapé ou tapis (1 élément) : +190 DH ; Lavage de linge : +200 DH',

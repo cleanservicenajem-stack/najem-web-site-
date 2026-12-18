@@ -79,7 +79,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'ul',
         items: [
-          'Ménage express : 250 DH pour 1 h 15.',
+          'Ménage express : 250 DH pour 1 h 30.',
           'Ménage complet : 380 DH pour 3 h.',
           'Abonnement mensuel : 990 DH pour 3 ménages express et 1 ménage complet (1 990 DH pour 8 passages).',
         ],
@@ -88,7 +88,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'ul',
         items: [
-          'Ménage express : 300 DH pour 1 h 30.',
+          'Ménage express : 340 DH pour 2 h.',
           'Ménage complet : 450 DH pour 3 h 30.',
           'Abonnement mensuel : 1 190 DH pour 3 ménages express et 1 ménage complet (2 390 DH pour 8 passages).',
         ],
@@ -97,7 +97,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'ul',
         items: [
-          'Ménage express : 350 DH pour 2 h.',
+          'Ménage express : 380 DH pour 2 h.',
           'Ménage complet : 600 DH pour 4 h 30.',
           'Ménage prestige : 700 DH pour 7 h.',
           'Abonnement mensuel : 1 590 DH pour 3 ménages express et 1 ménage prestige.',
@@ -111,7 +111,7 @@ export const blogPosts: BlogPost[] = [
       { type: 'h2', text: 'À l’unité ou en abonnement : lequel revient le moins cher ?' },
       {
         type: 'p',
-        text: 'L’abonnement mensuel regroupe 3 ménages express et une formule plus complète. Pour un studio, les mêmes ménages réservés un par un coûtent 900 DH (3 × 200 DH + 300 DH), contre 810 DH en abonnement : 90 DH d’économie par mois. Pour un appartement jusqu’à 3 chambres, 1 130 DH à l’unité contre 990 DH, soit 140 DH d’économie. Pour un grand appartement ou une villa, 1 350 DH contre 1 190 DH, soit 160 DH. Pour plus de 5 chambres, 1 750 DH contre 1 590 DH, soit 160 DH.',
+        text: 'L’abonnement mensuel regroupe 3 ménages express et une formule plus complète. Pour un studio, les mêmes ménages réservés un par un coûtent 900 DH (3 × 200 DH + 300 DH), contre 810 DH en abonnement : 90 DH d’économie par mois. Pour un appartement jusqu’à 3 chambres, 1 130 DH à l’unité contre 990 DH, soit 140 DH d’économie. Pour un grand appartement ou une villa, 1 470 DH contre 1 190 DH, soit 280 DH. Pour plus de 5 chambres, 1 840 DH contre 1 590 DH, soit 250 DH.',
       },
       {
         type: 'p',
@@ -139,7 +139,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Quel est le prix d’un ménage d’une heure à Casablanca ?',
         answer:
-          'Chez Najem Clean Service, le ménage express d’une heure coûte 200 DH dans un studio. Pour un appartement jusqu’à 3 chambres, il dure 1 h 15 et coûte 250 DH ; pour un grand appartement ou une villa, 1 h 30 et 300 DH.',
+          'Chez Najem Clean Service, le ménage express d’une heure coûte 200 DH dans un studio. Pour un appartement jusqu’à 3 chambres, il dure 1 h 30 et coûte 250 DH ; pour un grand appartement ou une villa, 2 h et 340 DH.',
       },
       {
         question: 'Combien coûte une femme de ménage chaque semaine ?',
